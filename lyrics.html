@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แนะนำเครื่องมือจัดหน้าเนื้อเพลง</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;800&family=IBM+Plex+Sans+Thai:wght@400;600&family=Mitr:wght@500&family=Sriracha&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#141016);--ink:light-dark(#1A1220,#F4EEF6);--mut:light-dark(#5E5566,#B3A9BA);
+--pink:#FF4F9A;--deep:#1A1220;--yel:#FFD84D;--soft:light-dark(#FFF0F6,#24161F);--line:light-dark(#EADDE4,#33263A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;cursor:pointer;border:0;font-size:16px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:var(--pink);color:var(--deep);text-align:center;padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;max-width:15ch;margin:0 auto}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);max-width:36rem;margin:14px auto 22px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.b1{background:var(--deep);color:#fff}.b2{background:rgba(255,255,255,.35);color:var(--deep)}
+.stage{position:relative;margin:36px auto 0;width:min(100%,860px);display:grid;place-items:center}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/16;border-radius:36px;border:10px solid var(--deep);overflow:hidden;
+ box-shadow:0 30px 60px rgba(60,0,30,.35);text-align:left;transition:background .4s}
+.phone .ttl{position:absolute;left:0;right:0;top:7%;text-align:center;font:800 26px Kanit,sans-serif;
+ background:linear-gradient(95deg,#fff,#FFD1E6 55%,#FFE27A);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 rgba(255,79,154,.9)) drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.frame{position:absolute;left:9%;top:24%;padding:6px 8px;border:2px dashed rgba(255,255,255,.75);border-radius:10px;cursor:grab;touch-action:none;color:#fff;
+ font:500 15px/1.3 "IBM Plex Sans Thai",sans-serif;text-shadow:0 0 2px #0a0818,0 1px 6px rgba(0,0,0,.6);user-select:none}
+.frame.drag{cursor:grabbing;border-color:var(--yel)}
+.frame::after{content:"";position:absolute;right:-9px;bottom:-9px;width:16px;height:16px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+.ln{padding-top:1.05em;white-space:nowrap}.ln.hook{padding-left:1em;position:relative}.ln .st{position:absolute;left:0}
+.w{position:relative;display:inline-block}.w b{position:absolute;left:0;bottom:100%;font:800 .74em/1 Montserrat,sans-serif;color:var(--yel)}
+.tap{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.85)}
+.call{position:absolute;background:#fff;color:var(--deep);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(60,0,30,.18);max-width:190px;text-align:left}
+.c1{left:2%;top:18%}.c2{right:2%;top:34%}.c3{left:4%;bottom:22%}
+.pick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pick button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);font-weight:600;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--deep);color:#fff}
+.pick .lbl{width:100%;font-size:14px;margin-bottom:-2px}
+@media(max-width:720px){.call{position:static;margin:8px auto 0;max-width:none;text-align:center}.stage{display:flex;flex-direction:column}}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:28px}
+.flow h3{font-size:24px;font-weight:800;color:var(--pink);margin-bottom:6px}
+.flow p{margin:0;color:var(--mut)}
+.flow code,.cheat code{font:600 14px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.step{position:relative;padding-top:10px;border-top:3px solid var(--ink)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}}
+.sec-h{font-size:clamp(28px,4vw,40px);font-weight:800}
+.sub{color:var(--mut);margin:8px 0 0;max-width:40rem}
+.cheatband{background:var(--soft)}
+.cheat{width:100%;border-collapse:collapse;margin-top:24px;background:var(--bg);border-radius:16px;overflow:hidden}
+.cheat th,.cheat td{padding:14px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+.cheat th{font-size:14px;color:var(--mut);font-weight:600}
+.cheat .out{font-size:16px}.cheat .out .w b{color:#C2410C}
+:root[data-theme=dark] .cheat .out .w b{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cheat .out .w b{color:var(--yel)}}
+.copyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.b3{background:var(--ink);color:var(--bg)}
+#copyMsg{color:var(--mut);font-size:14px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:4px 14px;padding-inline-start:8em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:26px}
+.fig b{display:block;font:800 clamp(40px,6vw,64px)/1 Kanit,sans-serif;color:var(--pink)}
+.fig span{display:block;margin-top:6px;color:var(--mut)}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.end{background:var(--deep);color:#fff;text-align:center}
+.end h2{font-size:clamp(28px,4.5vw,44px);font-weight:800}
+.end p{color:#D9CCE0;margin:10px auto 22px;max-width:34rem}
+.b4{background:var(--pink);color:var(--deep)}
+.foot{font-size:13px;color:#B9A9C2;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <h1>เนื้อเพลง + คอร์ด สวยพร้อมโพสต์ ในหน้าเดียว</h1>
+  <p class="lead">วางเนื้อเพลง ใส่คอร์ด ลากจัดวาง เลือกฟอนต์กับพื้นหลัง แล้วบันทึกเป็นภาพ TikTok หรือ PDF</p>
+  <div class="cta"><a class="btn b1" href="https://claude.ai/artifact/RHJFDiv15FpNjs9ZztjX3h">เปิดเครื่องมือ</a><a class="btn b2" href="#how">ดูวิธีใช้</a></div>
+  <div class="stage" aria-label="ตัวอย่างการใช้งาน">
+   <div class="phone" id="phone">
+    <div class="ttl">ชื่อเพลงของคุณ</div>
+    <div class="frame" id="frame" role="img" aria-label="กรอบเนื้อเพลงตัวอย่าง ลากย้ายได้"></div>
+    <div class="tap">ลองลากกรอบเนื้อเพลงดู</div>
+   </div>
+   <div class="call c1">คอร์ดลอยอยู่เหนือคำที่เปลี่ยนคอร์ดเอง</div>
+   <div class="call c2">ลากย้ายกรอบได้อิสระ ดึงจุดชมพูเพื่อย่อ/ขยาย</div>
+   <div class="call c3">พื้นหลังโทนวัยรุ่น หรือใช้รูปของคุณเอง</div>
+  </div>
+  <div class="pick" id="pickBg"><div class="lbl">ลองเปลี่ยนพื้นหลัง</div></div>
+  <div class="pick" id="pickFont"><div class="lbl">ลองเปลี่ยนฟอนต์</div></div>
+  <p style="font-size:13px;margin:14px 0 0">ข้อความในภาพตัวอย่างแต่งขึ้นเพื่อสาธิตเท่านั้น</p>
+ </div>
+</header>
+<section class="band" id="how">
+ <div class="wrap">
+  <h2 class="sec-h">ใช้ง่าย แค่ 3 ขั้น</h2>
+  <p class="sub">ทำบนมือถือได้ทั้งหมด ข้อความที่พิมพ์จำไว้ในเบราว์เซอร์ของคุณเอง</p>
+  <div class="flow">
+   <div class="step"><h3>วาง</h3><p>ใส่ชื่อเพลง แล้ววางเนื้อเพลงลงในช่อง ถ้าก๊อปมาแบบคอร์ดอยู่บรรทัดบน ระบบจะย้ายคอร์ดลงมาไว้หน้าคำให้เอง</p></div>
+   <div class="step"><h3>ใส่คอร์ด</h3><p>แตะปุ่มคอร์ดตรงจุดที่อยากเปลี่ยน หรือพิมพ์ <code>[Am]</code> หน้าคำนั้น คอร์ดจะลอยอยู่ด้านบนพอดี</p></div>
+   <div class="step"><h3>จัด แล้วบันทึก</h3><p>เลือกพื้นหลัง ฟอนต์ ความหนา ลากกรอบไปวางตามใจ แล้วกดบันทึก JPG, PNG หรือ PDF</p></div>
+  </div>
+ </div>
+</section>
+<section class="band cheatband">
+ <div class="wrap">
+  <h2 class="sec-h">พิมพ์แบบนี้ ได้แบบนี้</h2>
+  <p class="sub">จำแค่ไม่กี่อย่างก็พอ ที่เหลือเครื่องมือจัดให้</p>
+  <table class="cheat stack">
+   <thead><tr><th>พิมพ์แบบนี้</th><th>จะได้</th></tr></thead>
+   <tbody id="cheat"></tbody>
+  </table>
+  <div class="copyrow"><button class="btn b3" type="button" id="copy">คัดลอกตัวอย่างไปลองวาง</button><span id="copyMsg" role="status"></span></div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2 class="sec-h">มีให้เลือกครบ</h2>
+  <div class="figs">
+   <div class="fig"><b>14</b><span>ฟอนต์ไทย ตั้งแต่ทันสมัยจนลายมือน่ารัก ปรับบาง–หนาได้</span></div>
+   <div class="fig"><b>9</b><span>แบบพื้นหลัง รวมโทนวัยรุ่น รูปของคุณเอง และพื้นใส</span></div>
+   <div class="fig"><b>3</b><span>แบบไฟล์ JPG · PNG · PDF ความละเอียดสูง</span></div>
+   <div class="fig"><b>2</b><span>ขนาดภาพ TikTok 9:16 และ A4 สำหรับพิมพ์</span></div>
+  </div>
+ </div>
+</section>
+<section class="band end">
+ <div class="wrap">
+  <h2>พร้อมจัดเพลงแรกแล้วใช่ไหม</h2>
+  <p>เปิดเครื่องมือ ลบข้อความตัวอย่าง แล้ววางเนื้อเพลงของคุณได้เลย</p>
+  <a class="btn b4" href="https://claude.ai/artifact/RHJFDiv15FpNjs9ZztjX3h">เปิดเครื่องมือจัดหน้าเนื้อเพลง</a>
+  <p class="foot">โปรดใช้กับเนื้อเพลงที่คุณแต่งเองหรือได้รับอนุญาตให้ใช้ · ถ้ากดบันทึกไม่ได้ในแอปบางตัว ให้เปิดเครื่องมือใน claude.ai บนเบราว์เซอร์</p>
+ </div>
+</section>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function line(src){
+  let hook = false, s = src;
+  if (s.startsWith("* ")) { hook = true; s = s.slice(2); }
+  const html = esc(s).replace(/\[([^\]]+)\]([^\[]*)/g, (m, c, t) => `<span class="w"><b>${c}</b>${t || "&nbsp;"}</span>`);
+  return `<div class="ln${hook ? " hook" : ""}">${hook ? '<span class="st">*</span>' : ""}${html}</div>`;
+}
+const DEMO = ["* [C]เพลงนี้แต่ง[G]ไว้สาธิต", "[Am]ลากกรอบไป[F]วางตรงไหนก็ได้", "[C]เลือกฟอนต์ [G]เลือกสีพื้น", "[Am]แล้วกด[F]บันทึกเป็นภาพ"];
+$("frame").innerHTML = DEMO.map(line).join("");
+const BGS = [
+  ["นีออนไนท์", "radial-gradient(70% 45% at 10% 8%,rgba(255,62,165,.6),transparent 70%),radial-gradient(60% 40% at 95% 45%,rgba(34,211,238,.35),transparent 70%),radial-gradient(70% 45% at 10% 85%,rgba(139,92,246,.5),transparent 70%),linear-gradient(170deg,#1A0B3B,#2B0D52 50%,#090718)"],
+  ["ซันเซ็ต", "radial-gradient(60% 40% at 85% 6%,rgba(255,226,159,.8),transparent 70%),linear-gradient(170deg,#FF9A8B,#FF6A88 35%,#E27BD8 70%,#8B6CF6)"],
+  ["ออโรร่า", "radial-gradient(90% 20% at 35% 20%,rgba(46,242,181,.5),transparent 70%),radial-gradient(90% 18% at 65% 36%,rgba(124,58,237,.5),transparent 70%),linear-gradient(170deg,#04111F,#0A2236 50%,#050A16)"],
+  ["Y2K ชมพู", "radial-gradient(50% 30% at 20% 15%,rgba(255,255,255,.4),transparent 70%),radial-gradient(55% 35% at 90% 60%,rgba(103,232,249,.4),transparent 70%),linear-gradient(170deg,#FF5FA2,#FF9CCF 45%,#A78BFA)"]
+];
+const FONTS = [["ทันสมัย", "500 15px/1.3 Kanit,sans-serif"], ["หัวกลมน่ารัก", "500 15px/1.3 Mitr,sans-serif"], ["ลายมือ", "400 16px/1.3 Sriracha,cursive"]];
+function picker(el, list, apply){
+  list.forEach(([name], i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.setAttribute("aria-pressed", i === 0);
+    b.addEventListener("click", () => { el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(i); });
+    el.append(b);
+  });
+  apply(0);
+}
+picker($("pickBg"), BGS, i => { $("phone").style.background = BGS[i][1]; });
+picker($("pickFont"), FONTS, i => { $("frame").style.font = FONTS[i][1]; });
+const fr = $("frame"), ph = $("phone"); let d = null;
+fr.addEventListener("pointerdown", e => { d = {x:e.clientX, y:e.clientY, l:fr.offsetLeft, t:fr.offsetTop}; fr.setPointerCapture(e.pointerId); fr.classList.add("drag"); });
+fr.addEventListener("pointermove", e => {
+  if (!d) return;
+  const maxL = ph.clientWidth - fr.offsetWidth, maxT = ph.clientHeight - fr.offsetHeight;
+  fr.style.left = Math.max(0, Math.min(maxL, d.l + e.clientX - d.x)) + "px";
+  fr.style.top = Math.max(0, Math.min(maxT, d.t + e.clientY - d.y)) + "px";
+});
+const end = () => { d = null; fr.classList.remove("drag"); };
+fr.addEventListener("pointerup", end); fr.addEventListener("pointercancel", end);
+const ROWS = [
+  ["[Am]คำ", "วางหน้าคำที่เปลี่ยนคอร์ด", "[Am]คำ"],
+  ["* [C]บรรทัดแรกของฮุก", "ขึ้นต้นด้วย * ทั้งท่อนจะย่อหน้าเป็นท่อนฮุก", "* [C]บรรทัดแรกของฮุก"],
+  ["ประโยคหนึ่ง / ประโยคสอง", "รวม 2 ประโยคในบรรทัดเดียว ประหยัดที่", "ประโยคหนึ่ง / ประโยคสอง"],
+  ["INTRO : Bm | F#m | G | A", "แถวคอร์ดล้วน พิมพ์ได้เลย ไม่ต้องใส่วงเล็บ", "INTRO"],
+  ["(เว้น 1 บรรทัดว่าง)", "ขึ้นท่อนใหม่ มีระยะห่างให้เอง", ""]
+];
+$("cheat").innerHTML = ROWS.map(([inp, what, out]) => {
+  let shown;
+  if (out === "INTRO") shown = `<span style="font:800 14px Montserrat,sans-serif">INTRO : <span style="color:var(--pink)">Bm | F#m | G | A</span></span>`;
+  else if (out) shown = line(out);
+  else shown = `<span style="color:var(--mut)">${esc(what)}</span>`;
+  return `<tr><td data-l="พิมพ์แบบนี้"><code>${esc(inp)}</code></td><td data-l="จะได้" class="out">${shown}${out ? `<div style="font-size:13px;color:var(--mut);margin-top:4px">${esc(what)}</div>` : ""}</td></tr>`;
+}).join("");
+const SAMPLE = `INTRO : C | G | Am | F
+
+* [C]บรรทัดแรกของท่อนฮุก
+[G]บรรทัดที่สอง[Am]ของท่อนฮุก
+
+ท่อนแรก[C]เริ่มตรงนี้ / ประโยคต่อไป
+อีก[G]บรรทัด / แล้วจบท่อน`;
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(SAMPLE); $("copyMsg").textContent = "คัดลอกแล้ว เปิดเครื่องมือแล้ววางในช่องเนื้อเพลงได้เลย"; }
+  catch (e) { $("copyMsg").textContent = "คัดลอกไม่ได้ในหน้านี้ ลองพิมพ์ตามตารางด้านบนแทน"; }
+});
+}
+</script>
+</body>
+</html>
