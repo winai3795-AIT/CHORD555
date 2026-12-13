@@ -94,50 +94,70 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top h1{margin:0;font:600 clamp(22px,4vw,30px)/1.1 "IBM Plex Sans Thai",sans-serif}
 .top p{margin:0;color:var(--mut);font-size:14px}
 .app{display:grid;gap:18px;padding:12px max(4vw,16px) 40px;max-width:1240px;margin:0 auto;grid-template-areas:"view" "edit"}
-@media(min-width:900px){.app{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"edit view";align-items:start}
- .view{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
 .view{grid-area:view}.edit{grid-area:edit;display:grid;gap:16px}
-.frame{background:repeating-conic-gradient(light-dark(#e9e4dd,#221e27) 0 25%,light-dark(#f7f4ef,#1a171f) 0 50%) 0 0/18px 18px;
- border-radius:22px;padding:10px;border:1px solid var(--line);display:flex;justify-content:center}
-#cv{display:block;width:auto;max-width:100%;max-height:66vh;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);touch-action:none;cursor:grab}
+.zw{position:relative;display:flex;overflow:auto;height:var(--pv,66vh);border-radius:18px;border:1px solid var(--line);overscroll-behavior:contain;
+ background:repeating-conic-gradient(light-dark(#e9e4dd,#221e27) 0 25%,light-dark(#f7f4ef,#1a171f) 0 50%) 0 0/18px 18px}
+#cv{display:block;flex:none;margin:auto;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.28);touch-action:none;cursor:grab}
 #cv.drag{cursor:grabbing}
-.stat{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:10px 4px 0}
+.zbar{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.zb{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1;cursor:pointer}
+.zb.txt{font-size:13px;font-weight:600;padding:0 10px}
+#zO{min-width:46px;text-align:center;font-size:13px;font-weight:600}
+.stat{flex:1 1 160px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);text-align:right}
 .stat b{color:var(--ink);font-weight:600}.warn{color:var(--pink)}
-.pos{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.grip{display:none}.mtabs{display:none}
 .hint{margin:0;font-size:13px;color:var(--mut)}
 .selrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .selrow b{flex:1 1 140px;font-weight:600;font-size:15px}
-.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 12px;cursor:pointer;font-weight:600}
 .btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
 .btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:13px;color:var(--mut);margin:8px 4px 0;min-height:1.2em}
+.note{font-size:13px;color:var(--mut);margin:0;min-height:1.2em}
 label.f{display:grid;gap:2px;font-size:14px;color:var(--mut)}
 label.f output{color:var(--ink);font-weight:600;margin-left:6px}
 input[type=range]{width:100%;accent-color:var(--pink);min-height:32px}
 .chk{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}.chk input{width:22px;height:22px;accent-color:var(--pink)}
+#slot{display:grid;gap:12px;margin-top:12px}
+#slot .card{padding:12px 14px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:20;
+ background:#1A1220;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:min(92vw,520px);box-shadow:0 10px 30px rgba(0,0,0,.3);transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){
+ .app{grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"edit view";align-items:start}
+ .view{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+ .zw{height:min(66vh,760px)}
+}
+@media(max-width:899px){
+ .top{padding:8px 12px 0}.top h1{font-size:18px}.top p{font-size:12.5px}
+ .app{padding:0 0 calc(24px + env(safe-area-inset-bottom));gap:0}
+ .view{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 10px 0;box-shadow:0 8px 16px -12px rgba(0,0,0,.35)}
+ .zw{height:var(--pv,42vh);border-radius:14px}
+ .zbar{margin-top:6px}
+ .grip{display:flex;justify-content:center;align-items:center;height:22px;cursor:ns-resize;touch-action:none}
+ .grip span{width:44px;height:5px;border-radius:3px;background:var(--line)}
+ .mtabs{display:flex;gap:4px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+ .mtabs button{flex:1 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+ .mtabs button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+ .edit{padding:10px 10px 0;gap:10px}
+ .edit>.card:not(.on){display:none}
+ .edit>.card{padding:14px}
+}
 </style>
 <header class="top"><h1>จัดหน้าเนื้อเพลง + คอร์ด</h1><p>วางเนื้อเพลงของคุณ จัดวางเองได้อิสระ แล้วบันทึกเป็นภาพหรือ PDF · <a href="../" style="color:var(--pink)">ดูวิธีใช้</a></p></header>
 <main class="app">
 <section class="view" aria-label="ภาพตัวอย่างและการจัดวาง">
- <div class="frame"><canvas id="cv" width="1080" height="1920" tabindex="0" aria-label="ภาพเนื้อเพลง แตะเพื่อเลือกกรอบ ลากเพื่อย้าย"></canvas></div>
- <div class="stat"><span id="st1">กำลังโหลดฟอนต์…</span><span id="st2"></span></div>
- <div class="pos">
-  <p class="hint">แตะตัวหนังสือในภาพเพื่อเลือก · ลากเพื่อย้าย · ลากจุดชมพูที่มุมขวาล่างเพื่อย่อ/ขยาย</p>
-  <div class="selrow"><b id="selName">ยังไม่ได้เลือกกรอบ</b>
-   <button class="btn sm" type="button" id="center" disabled>จัดกึ่งกลาง</button>
-   <button class="btn sm" type="button" id="auto">จัดอัตโนมัติ</button></div>
-  <label class="f">ขนาดชื่อเพลง<output id="tszO"></output><input type="range" id="tsz" min="16" max="220" step="1"></label>
-  <label class="f"><span><span id="fsL">ขนาดเนื้อเพลง</span><output id="fsO"></output></span><input type="range" id="fsR" min="8" max="120" step="0.5"></label>
-  <label class="chk"><input type="checkbox" id="lock"> ทุกกรอบเนื้อเพลงขนาดเท่ากัน</label>
+ <div class="zw" id="zw"><canvas id="cv" width="1080" height="1920" tabindex="0" aria-label="ภาพเนื้อเพลง แตะเพื่อเลือกกรอบ ลากเพื่อย้าย ใช้สองนิ้วเพื่อซูม"></canvas></div>
+ <div class="zbar">
+  <button class="zb" type="button" id="zOut" aria-label="ซูมออก">−</button><span id="zO">100%</span>
+  <button class="zb" type="button" id="zIn" aria-label="ซูมเข้า">+</button>
+  <button class="zb txt" type="button" id="zFit">พอดีจอ</button>
+  <div class="stat"><span id="st1">กำลังโหลดฟอนต์…</span><span id="st2"></span></div>
  </div>
- <div class="exp">
-  <button class="btn main" id="xJpg" type="button">บันทึก JPG</button>
-  <button class="btn" id="xPng" type="button">บันทึก PNG</button>
-  <button class="btn" id="xPdf" type="button">บันทึก PDF</button>
- </div>
- <p class="note" id="xNote" role="status"></p>
+ <div class="grip" id="grip" role="separator" aria-label="ลากเพื่อปรับความสูงภาพตัวอย่าง"><span></span></div>
+ <nav class="mtabs" id="mtabs" role="tablist" aria-label="เมนูแก้ไข"></nav>
+ <div id="slot"></div>
 </section>
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -145,6 +165,7 @@ input[type=range]{width:100%;accent-color:var(--pink);min-height:32px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .inp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink)}
 textarea.inp{min-height:340px;line-height:1.7;resize:vertical;white-space:pre;overflow-wrap:normal;overflow-x:auto}
+@media(max-width:899px){textarea.inp{min-height:32vh}.fonts{max-height:42vh}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .chip{min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font:800 15px ChordM,sans-serif;color:var(--ink);cursor:pointer;padding:0 10px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
@@ -169,7 +190,7 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
 .fo[aria-pressed=true]{border-color:var(--pink);background:var(--soft)}
 </style>
 <div class="edit">
- <section class="card" aria-labelledby="h-lyr">
+ <section class="card" id="pLyr" data-tab="lyr" aria-labelledby="h-lyr">
   <h2 id="h-lyr">เนื้อเพลง</h2>
   <div class="row2">
    <label class="f">ชื่อเพลง<input class="inp" id="title" autocomplete="off"></label>
@@ -197,7 +218,7 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
    <li>เลือก "แยกทุกท่อน" ในส่วนหน้าตา เพื่อให้แต่ละท่อนเป็นกรอบแยก ลากจัดวางได้ทีละท่อน</li>
   </ul></details>
  </section>
- <section class="card set" aria-labelledby="h-font">
+ <section class="card set" id="pFont" data-tab="font" aria-labelledby="h-font">
   <h2 id="h-font">ตัวอักษร</h2>
   <div class="seg" data-k="ftab"></div>
   <div class="fonts" id="fonts" role="group" aria-label="เลือกฟอนต์"></div>
@@ -208,7 +229,7 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
   </div>
   <div id="xChd"><div class="lbl">สีคอร์ด</div><div class="sw" id="swChd"></div></div>
  </section>
- <section class="card set" aria-labelledby="h-set">
+ <section class="card set" id="pSet" data-tab="look" aria-labelledby="h-set">
   <h2 id="h-set">หน้าตา</h2>
   <div><div class="lbl">ขนาดภาพ</div><div class="seg" data-k="fmt"></div></div>
   <div><div class="lbl">พื้นหลัง</div><div class="seg" data-k="bg"></div>
@@ -219,7 +240,25 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
   <div><div class="lbl">จัดแนวเนื้อเพลงในกรอบ</div><div class="seg" data-k="align"></div></div>
   <label class="chk"><input type="checkbox" id="safe"> เว้นขอบไว้ให้ปุ่มและแคปชันของ TikTok</label>
  </section>
+ <section class="card set" id="pPos" data-tab="pos" aria-label="จัดวางและขนาด">
+  <p class="hint">แตะตัวหนังสือในภาพเพื่อเลือก · ลากเพื่อย้าย · ลากจุดชมพูที่มุมเพื่อย่อ/ขยาย · ใช้สองนิ้วเพื่อซูมภาพ</p>
+  <div class="selrow"><b id="selName">ยังไม่ได้เลือกกรอบ</b>
+   <button class="btn sm" type="button" id="center" disabled>จัดกึ่งกลาง</button>
+   <button class="btn sm" type="button" id="auto">จัดอัตโนมัติ</button></div>
+  <label class="f">ขนาดชื่อเพลง<output id="tszO"></output><input type="range" id="tsz" min="16" max="220" step="1"></label>
+  <label class="f"><span><span id="fsL">ขนาดเนื้อเพลง</span><output id="fsO"></output></span><input type="range" id="fsR" min="8" max="120" step="0.5"></label>
+  <label class="chk"><input type="checkbox" id="lock"> ทุกกรอบเนื้อเพลงขนาดเท่ากัน</label>
+ </section>
+ <section class="card set" id="pExp" data-tab="exp" aria-label="บันทึกไฟล์">
+  <div class="exp">
+   <button class="btn main" id="xJpg" type="button">บันทึก JPG</button>
+   <button class="btn" id="xPng" type="button">บันทึก PNG</button>
+   <button class="btn" id="xPdf" type="button">บันทึก PDF</button>
+  </div>
+  <p class="note" id="xNote" role="status"></p>
+ </section>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <script src="jspdf.umd.min.js"></script>
 <script>
@@ -538,13 +577,17 @@ function drawUi(ctx, p, ui){
 
 /* ---------- preview + direct manipulation ---------- */
 const cv = $("cv"); let P = null, ready = false, tmr = 0, raf = 0, sel = null, drag = null, guide = null;
-const hScale = () => cv.width / Math.max(1, cv.getBoundingClientRect().width);
+const baseW = () => P ? P.W : 1080, baseH = () => P ? P.H : (S.fmt === "a4" ? 1527 : 1920);
+const hScale = () => baseW() / Math.max(1, cv.getBoundingClientRect().width);
+let lastBase = "";
 function draw(){
   if (!ready) return;
   P = plan();
-  if (cv.width !== P.W || cv.height !== P.H) { cv.width = P.W; cv.height = P.H; }
+  if (lastBase !== P.W + "x" + P.H) { lastBase = P.W + "x" + P.H; layoutZoom(); }
+  const k = Z <= 1.3 ? 1 : Math.min(2, Math.max(1, Math.ceil(cv.getBoundingClientRect().width*devicePixelRatio/P.W*2)/2));
+  if (cv.width !== Math.round(P.W*k) || cv.height !== Math.round(P.H*k)) { cv.width = Math.round(P.W*k); cv.height = Math.round(P.H*k); }
   if (sel && !P.items.some(i => i.id === sel)) sel = null;
-  render(cv.getContext("2d"), 1, P, false, {sel, guide, hs:hScale()});
+  render(cv.getContext("2d"), cv.width/P.W, P, false, {sel, guide, hs:hScale()});
   const fr = P.items.filter(i => i.kind === "frame"), fsz = fr.length ? Math.min(...fr.map(f => f.fs)) : 0;
   const out = P.items.some(i => i.bx < -2 || i.by < -2 || i.bx + i.bw > P.W + 2 || i.by + i.bh > P.H + 2);
   $("st1").innerHTML = `ตัวอักษร <b>${fsz.toFixed(1)} px</b> · ${fr.length} กรอบ · ${S.ov ? "จัดเอง" : "จัดอัตโนมัติ"}`;
@@ -573,9 +616,43 @@ function setTitleSize(id, v){
   v = Math.max(10, Math.min(260, v));
   if (id === "title") { ovOf("title").s = v; S.tsz = v; } else ovOf("artist").s = v;
 }
-function pt(e){ const r = cv.getBoundingClientRect(); return {x:(e.clientX - r.left)*cv.width/r.width, y:(e.clientY - r.top)*cv.height/r.height}; }
+function pt(e){ const r = cv.getBoundingClientRect(); return {x:(e.clientX - r.left)*baseW()/r.width, y:(e.clientY - r.top)*baseH()/r.height}; }
+/* ---------- zoom + pan ---------- */
+const zw = $("zw"); let Z = 1, pinch = null, pan = null; const ptrs = new Map();
+function layoutZoom(){
+  const r = zw.getBoundingClientRect(), W0 = baseW(), H0 = baseH(), fit = Math.max(0.05, Math.min((r.width - 16)/W0, (r.height - 16)/H0));
+  cv.style.width = (W0*fit*Z) + "px"; cv.style.height = (H0*fit*Z) + "px";
+  $("zO").textContent = Math.round(Z*100) + "%";
+}
+function setZoom(z, at){
+  z = Math.max(1, Math.min(5, z));
+  const r0 = cv.getBoundingClientRect(), zr = zw.getBoundingClientRect();
+  at = at || {x:zr.left + zr.width/2, y:zr.top + zr.height/2};
+  const fx = (at.x - r0.left)/r0.width, fy = (at.y - r0.top)/r0.height;
+  Z = z; layoutZoom();
+  const r1 = cv.getBoundingClientRect();
+  zw.scrollLeft += r1.left + fx*r1.width - at.x; zw.scrollTop += r1.top + fy*r1.height - at.y;
+  frameDraw();
+}
+$("zIn").addEventListener("click", () => setZoom(Z*1.25));
+$("zOut").addEventListener("click", () => setZoom(Z/1.25));
+$("zFit").addEventListener("click", () => { setZoom(1); zw.scrollTo(0, 0); });
+zw.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(Z*(e.deltaY < 0 ? 1.12 : 1/1.12), {x:e.clientX, y:e.clientY}); } }, {passive:false});
+cv.addEventListener("dblclick", e => setZoom(Z > 1.05 ? 1 : 2, {x:e.clientX, y:e.clientY}));
+
+/* ---------- direct manipulation ---------- */
+function pairOf(){ const [a, b] = [...ptrs.values()]; return {d:Math.hypot(a.x - b.x, a.y - b.y), m:{x:(a.x + b.x)/2, y:(a.y + b.y)/2}}; }
 cv.addEventListener("pointerdown", e => {
   if (!P) return;
+  ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  e.preventDefault();
+  if (ptrs.size === 2) {
+    if (drag && drag.moved) { const o = ovOf(drag.id); o.x = drag.ox; o.y = drag.oy; if (drag.mode === "size") { if (drag.kind === "frame") setFs(drag.id, drag.os); else setTitleSize(drag.id, drag.os); } }
+    drag = null; pan = null; guide = null; cv.classList.remove("drag");
+    const pr = pairOf(); pinch = {d0:Math.max(10, pr.d), z0:Z}; return;
+  }
+  if (ptrs.size > 2) return;
   const q = pt(e), hs = hScale(); let hit = null, mode = "move";
   const cur = sel && P.items.find(i => i.id === sel);
   if (cur) { const h = handle(cur, hs, P.W, P.H); if (Math.hypot(q.x - h.x, q.y - h.y) < 26*hs) { hit = cur; mode = "size"; } }
@@ -583,16 +660,25 @@ cv.addEventListener("pointerdown", e => {
     const it = P.items[i], pad = 10*hs;
     if (q.x >= it.bx - pad && q.x <= it.bx + it.bw + pad && q.y >= it.by - pad && q.y <= it.by + it.bh + pad) { hit = it; break; }
   }
-  if (!hit) { sel = null; draw(); return; }
-  sel = hit.id; const o = ovOf(hit.id);
+  if (!hit) { pan = {x:e.clientX, y:e.clientY, sl:zw.scrollLeft, st:zw.scrollTop, moved:false}; return; }
+  sel = hit.id;
   const ax = hit.kind === "frame" ? hit.bx : hit.x, ay = hit.by;
-  drag = {id:hit.id, kind:hit.kind, mode, q, ox:o.x, oy:o.y, os:o.fs ?? o.s, bw:hit.bw, ax, ay,
+  drag = {id:hit.id, kind:hit.kind, mode, q, ox:hit.x, oy:hit.y, os:hit.fs ?? hit.s, bw:hit.bw, ax, ay, moved:false,
           d0:Math.max(20, Math.hypot(hit.bx + hit.bw - ax, hit.by + hit.bh - ay))};
-  cv.setPointerCapture(e.pointerId); cv.classList.add("drag"); e.preventDefault(); draw();
+  cv.classList.add("drag"); draw();
 });
 cv.addEventListener("pointermove", e => {
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pinch && ptrs.size >= 2) { const pr = pairOf(); setZoom(pinch.z0*pr.d/pinch.d0, pr.m); return; }
+  if (pan) {
+    const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+    if (Math.abs(dx) + Math.abs(dy) > 6) pan.moved = true;
+    zw.scrollLeft = pan.sl - dx; zw.scrollTop = pan.st - dy; return;
+  }
   if (!drag) return;
-  const q = pt(e), hs = hScale(), o = ovOf(drag.id);
+  const q = pt(e), hs = hScale();
+  if (!drag.moved) { if (Math.hypot(q.x - drag.q.x, q.y - drag.q.y) < 3*hs) return; drag.moved = true; }
+  const o = ovOf(drag.id);
   if (drag.mode === "move") {
     let nx = drag.ox + q.x - drag.q.x; const ny = drag.oy + q.y - drag.q.y;
     const c = drag.kind === "frame" ? nx + drag.bw/2 : nx;
@@ -605,7 +691,12 @@ cv.addEventListener("pointermove", e => {
   }
   frameDraw();
 });
-const endDrag = () => { if (!drag) return; drag = null; guide = null; cv.classList.remove("drag"); save(); draw(); };
+const endDrag = e => {
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2 && pinch) { pinch = null; return; }
+  if (pan) { if (!pan.moved && sel) { sel = null; draw(); } pan = null; return; }
+  if (!drag) return; const moved = drag.moved; drag = null; guide = null; cv.classList.remove("drag"); if (moved) save(); draw();
+};
 cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
 cv.addEventListener("keydown", e => {
   if (!sel) return;
@@ -768,7 +859,12 @@ $("conv").addEventListener("click", () => {
 
 /* ---------- export ---------- */
 let dl = null;
-function note(m){ $("xNote").textContent = m; }
+let toastT = 0;
+function note(m){
+  $("xNote").textContent = m;
+  const t = $("toast"); t.textContent = m; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3800);
+}
 function fileBase(){ return (S.title.trim() || "เนื้อเพลง").replace(/[^\p{L}\p{M}\p{N} ._-]/gu, "").trim().slice(0,60) || "เนื้อเพลง"; }
 function big(jpg){ const p = plan(), c = document.createElement("canvas"); c.width = p.W*2; c.height = p.H*2; render(c.getContext("2d"), 2, p, jpg, null); return c; }
 const toBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
@@ -825,10 +921,43 @@ $("xPdf").addEventListener("click", () => out("pdf"));
 
 /* ---------- start ---------- */
 syncSw(); syncDim(); syncFonts();
+
+/* ---------- phone layout: pinned preview, tabs, resizable split ---------- */
+const TABS = [["lyr","เนื้อเพลง"],["font","ตัวอักษร"],["look","พื้นหลัง"],["pos","จัดวาง"],["exp","บันทึก"]];
+if (!TABS.some(t => t[0] === S.mtab)) S.mtab = "lyr";
+$("mtabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${S.mtab === k}">${l}</button>`).join("");
+function showTab(k){
+  S.mtab = k; save();
+  for (const b of $("mtabs").children) b.setAttribute("aria-selected", b.dataset.t === k);
+  for (const c of document.querySelectorAll(".edit > .card")) c.classList.toggle("on", c.dataset.tab === k);
+}
+$("mtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { showTab(b.dataset.t); if (scrollY > 0) scrollTo({top:0}); } });
+const desk = matchMedia("(min-width:900px)");
+function placeUi(){
+  if (desk.matches) $("slot").append($("pPos"), $("pExp"));
+  else document.querySelector(".edit").append($("pPos"), $("pExp"));
+  showTab(S.mtab); applyPv();
+}
+function applyPv(){
+  if (desk.matches) { zw.style.removeProperty("--pv"); layoutZoom(); return; }
+  const vv = window.visualViewport, vh = vv ? vv.height : innerHeight;
+  let h = S.pv || Math.round(innerHeight*0.42);
+  if (vv && vv.height < innerHeight*0.8) h = Math.min(h, Math.max(150, vv.height*0.42));
+  h = Math.max(150, Math.min(h, vh - 140));
+  zw.style.setProperty("--pv", h + "px"); layoutZoom();
+}
+desk.addEventListener("change", placeUi);
+if (window.visualViewport) visualViewport.addEventListener("resize", applyPv);
+let gp = null;
+$("grip").addEventListener("pointerdown", e => { gp = {y:e.clientY, h:zw.getBoundingClientRect().height}; $("grip").setPointerCapture(e.pointerId); e.preventDefault(); });
+$("grip").addEventListener("pointermove", e => { if (!gp) return; S.pv = Math.round(Math.max(150, Math.min(innerHeight*0.78, gp.h + e.clientY - gp.y))); applyPv(); });
+const gEnd = () => { if (gp) { gp = null; save(); draw(); } };
+$("grip").addEventListener("pointerup", gEnd); $("grip").addEventListener("pointercancel", gEnd);
+placeUi();
 Promise.all([ensureFonts(), document.fonts.load("600 40px LyricL", "ก"), new Promise(r => imgRunway.complete ? r() : (imgRunway.onload = imgRunway.onerror = r))])
   .catch(() => {}).then(() => { ready = true; draw(); });
 document.fonts.addEventListener("loadingdone", () => later());
-addEventListener("resize", later);
+addEventListener("resize", () => { applyPv(); later(); });
 if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});
 }
 </script>
