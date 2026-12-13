@@ -89,8 +89,9 @@
 @font-face{font-family:"S-montserrat";src:url(f/montserrat-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"S-montserrat";src:url(f/montserrat-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"S-montserrat";src:url(f/montserrat-900.woff2) format("woff2");font-weight:900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#F3EFEA,#131017);--ink:light-dark(#1A161E,#F1ECF3);--mut:light-dark(#6A6270,#A99FB0);
---card:light-dark(#FFFFFF,#1D1922);--line:light-dark(#E3DCD3,#312B38);--pink:#E8407F;--soft:light-dark(#FBE3EC,#3A1C2A)}
+:root{color-scheme:light dark;--bg:#F3EFEA;--ink:#1A161E;--mut:#6A6270;--card:#FFFFFF;--line:#E3DCD3;--pink:#E8407F;--soft:#FBE3EC;--ck1:#e9e4dd;--ck2:#f7f4ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131017;--ink:#F1ECF3;--mut:#A99FB0;--card:#1D1922;--line:#312B38;--soft:#3A1C2A;--ck1:#221e27;--ck2:#1a171f}}
+:root[data-theme=dark]{--bg:#131017;--ink:#F1ECF3;--mut:#A99FB0;--card:#1D1922;--line:#312B38;--soft:#3A1C2A;--ck1:#221e27;--ck2:#1a171f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
@@ -112,7 +113,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .app{display:grid;gap:18px;padding:12px max(4vw,16px) 40px;max-width:1240px;margin:0 auto;grid-template-areas:"view" "edit"}
 .view{grid-area:view}.edit{grid-area:edit;display:grid;gap:16px}
 .zw{position:relative;display:flex;overflow:auto;height:var(--pv,66vh);border-radius:18px;border:1px solid var(--line);overscroll-behavior:contain;
- background:repeating-conic-gradient(light-dark(#e9e4dd,#221e27) 0 25%,light-dark(#f7f4ef,#1a171f) 0 50%) 0 0/18px 18px}
+ background:var(--ck2);background:repeating-conic-gradient(var(--ck1) 0 25%,var(--ck2) 0 50%) 0 0/18px 18px}
 #cv{display:block;flex:none;margin:auto;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.28);touch-action:none;cursor:grab}
 #cv.drag{cursor:grabbing}
 .zbar{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -181,7 +182,7 @@ input[type=range]{width:100%;accent-color:var(--pink);min-height:32px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .inp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink)}
 textarea.inp{min-height:340px;line-height:1.7;resize:vertical;white-space:pre;overflow-wrap:normal;overflow-x:auto}
-@media(max-width:899px){textarea.inp{min-height:32vh}.fonts{max-height:42vh}}
+@media(max-width:899px){textarea.inp{min-height:32vh}.fonts{max-height:none;overflow:visible}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .chip{min-width:44px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font:800 15px ChordM,sans-serif;color:var(--ink);cursor:pointer;padding:0 10px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
@@ -193,8 +194,8 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:15px}
-.seg label:has(input:checked){background:var(--pink);border-color:var(--pink);color:#fff}
-.seg label:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.seg label.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--pink);outline-offset:4px;border-radius:6px}
 .lbl{font-size:14px;color:var(--mut);margin-bottom:6px}
 .sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sw button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
@@ -748,11 +749,13 @@ $("fsR").addEventListener("input", e => { const it = sel && P.items.find(i => i.
 $("lock").addEventListener("change", e => { S.lock = e.target.checked; if (S.lock && S.ov) { const f = P.items.find(i => i.kind === "frame"); if (f) setFs(f.id, f.fs); } save(); draw(); });
 
 /* ---------- settings ---------- */
+function segSync(el){ for (const l of el.querySelectorAll("label")) l.classList.toggle("on", l.querySelector("input").checked); }
 for (const el of document.querySelectorAll(".seg")) {
   const key = el.dataset.k;
   el.innerHTML = OPTS[key].map(([v,l]) => `<label><input type="radio" name="${key}" value="${v}"${S[key]===v?" checked":""}><span>${l}</span></label>`).join("");
+  segSync(el);
   el.addEventListener("change", e => {
-    S[key] = e.target.value;
+    S[key] = e.target.value; segSync(el);
     if (key === "bg") {
       if (S.bg === "upload" && !imgUser) $("file").click();
       if (S.bg === "paper" && S.chord === "#FFB347") S.chord = "#D4561C";
