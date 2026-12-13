@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>จัดหน้าเนื้อเพลง + คอร์ด</title>
+<script>
+(function(){
+  /* LINE's in-app browser can't save files: hand the page to Safari / Chrome */
+  if (!/\bLine\//i.test(navigator.userAgent || "")) return;
+  document.documentElement.classList.add("in-line");
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.get("openExternalBrowser") !== "1") { u.searchParams.set("openExternalBrowser", "1"); location.replace(u.toString()); }
+  } catch (e) {}
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a gig-night tool, quick and friendly, Thai first.
@@ -89,7 +100,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
+<div class="linebar" role="alert"><p>กำลังเปิดในแอป LINE ซึ่งบันทึกรูปไม่ได้<small>กดปุ่มนี้เพื่อเปิดใน Safari หรือ Chrome หรือกด ⋮ มุมขวาบนแล้วเลือกเปิดในเบราว์เซอร์</small></p><a id="lineOpen" href="?openExternalBrowser=1">เปิดในเบราว์เซอร์</a></div>
 <style>
+.linebar{display:none}
+.in-line .linebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#06C755;color:#fff;padding:10px 14px;font:600 14px/1.45 "IBM Plex Sans Thai",system-ui,sans-serif}
+.linebar p{margin:0;flex:1 1 220px}.linebar small{display:block;font-weight:400;opacity:.92}
+.linebar a{background:#fff;color:#06C755;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 .top{padding:18px max(4vw,16px) 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .top h1{margin:0;font:600 clamp(22px,4vw,30px)/1.1 "IBM Plex Sans Thai",sans-serif}
 .top p{margin:0;color:var(--mut);font-size:14px}
@@ -891,6 +907,10 @@ async function out(kind){
   }
 }
 async function deliver(blob, name, kind){
+  if (document.documentElement.classList.contains("in-line")) {
+    if (kind === "pdf") { note("LINE บันทึก PDF ไม่ได้ กด “เปิดในเบราว์เซอร์” ที่แถบสีเขียวด้านบนก่อน"); return; }
+    showImg(URL.createObjectURL(blob)); note("LINE บันทึกไฟล์ไม่ได้ ลองกดค้างที่รูป หรือกด “เปิดในเบราว์เซอร์” ที่แถบสีเขียวด้านบน"); return;
+  }
   if (dl) { await dl.save({filename:name, data:blob}); note(`บันทึก ${name} แล้ว`); return; }
   const file = new File([blob], name, {type:blob.type});
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})) {
@@ -920,6 +940,7 @@ $("xPng").addEventListener("click", () => out("png"));
 $("xPdf").addEventListener("click", () => out("pdf"));
 
 /* ---------- start ---------- */
+(function(){ var a = document.getElementById("lineOpen"); if (!a) return; try { var u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1"); a.href = u.toString(); } catch (e) {} })();
 syncSw(); syncDim(); syncFonts();
 
 /* ---------- phone layout: pinned preview, tabs, resizable split ---------- */

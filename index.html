@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>แนะนำเครื่องมือจัดหน้าเนื้อเพลง</title>
+<script>
+(function(){
+  /* LINE's in-app browser can't save files: hand the page to Safari / Chrome */
+  if (!/\bLine\//i.test(navigator.userAgent || "")) return;
+  document.documentElement.classList.add("in-line");
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.get("openExternalBrowser") !== "1") { u.searchParams.set("openExternalBrowser", "1"); location.replace(u.toString()); }
+  } catch (e) {}
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;800&family=IBM+Plex+Sans+Thai:wght@400;600&family=Mitr:wght@500&family=Sriracha&family=Montserrat:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#141016);--ink:light-dark(#1A1220,#F4EEF6);--mut:light-dark(#5E5566,#B3A9BA);
@@ -73,14 +84,19 @@ h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;line-height:1.1;text-
 .end p{color:#D9CCE0;margin:10px auto 22px;max-width:34rem}
 .b4{background:var(--pink);color:var(--deep)}
 .foot{font-size:13px;color:#B9A9C2;margin-top:28px}
+.linebar{display:none}
+.in-line .linebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#06C755;color:#fff;padding:10px 14px;font:600 14px/1.45 "IBM Plex Sans Thai",system-ui,sans-serif}
+.linebar p{margin:0;flex:1 1 220px}.linebar small{display:block;font-weight:400;opacity:.92}
+.linebar a{background:#fff;color:#06C755;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
+<div class="linebar" role="alert"><p>กำลังเปิดในแอป LINE ซึ่งบันทึกรูปไม่ได้<small>กดปุ่มนี้เพื่อเปิดใน Safari หรือ Chrome หรือกด ⋮ มุมขวาบนแล้วเลือกเปิดในเบราว์เซอร์</small></p><a id="lineOpen" href="?openExternalBrowser=1">เปิดในเบราว์เซอร์</a></div>
 <header class="band hero">
  <div class="wrap">
   <h1>เนื้อเพลง + คอร์ด สวยพร้อมโพสต์ ในหน้าเดียว</h1>
   <p class="lead">วางเนื้อเพลง ใส่คอร์ด ลากจัดวาง เลือกฟอนต์กับพื้นหลัง แล้วบันทึกเป็นภาพ TikTok หรือ PDF</p>
-  <div class="cta"><a class="btn b1" href="tool/">เปิดเครื่องมือ</a><a class="btn b2" href="#how">ดูวิธีใช้</a></div>
+  <div class="cta"><a class="btn b1" href="tool/?openExternalBrowser=1">เปิดเครื่องมือ</a><a class="btn b2" href="#how">ดูวิธีใช้</a></div>
   <div class="stage" aria-label="ตัวอย่างการใช้งาน">
    <div class="phone" id="phone">
     <div class="ttl">ชื่อเพลงของคุณ</div>
@@ -134,11 +150,12 @@ h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;line-height:1.1;text-
  <div class="wrap">
   <h2>พร้อมจัดเพลงแรกแล้วใช่ไหม</h2>
   <p>เปิดเครื่องมือ ลบข้อความตัวอย่าง แล้ววางเนื้อเพลงของคุณได้เลย</p>
-  <a class="btn b4" href="tool/">เปิดเครื่องมือจัดหน้าเนื้อเพลง</a>
+  <a class="btn b4" href="tool/?openExternalBrowser=1">เปิดเครื่องมือจัดหน้าเนื้อเพลง</a>
   <p class="foot">โปรดใช้กับเนื้อเพลงที่คุณแต่งเองหรือได้รับอนุญาตให้ใช้ · เปิดได้ทุกเครื่อง ทั้งมือถือและคอม ไม่ต้องล็อกอิน</p>
  </div>
 </section>
 <script>
+(function(){ var a = document.getElementById("lineOpen"); if (!a) return; try { var u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1"); a.href = u.toString(); } catch (e) {} })();
 {
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
