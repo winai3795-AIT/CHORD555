@@ -40,6 +40,8 @@ h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;line-height:1.1;text-
 .pick button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);font-weight:600;cursor:pointer}
 .pick button[aria-pressed=true]{background:var(--deep);color:#fff}
 .pick .lbl{width:100%;font-size:14px;margin-bottom:-2px}
+.pick .own{border-style:dashed}
+.pick .note{width:100%;font-size:12px;margin-top:-2px;opacity:.85}
 @media(max-width:720px){.call{position:static;margin:8px auto 0;max-width:none;text-align:center}.stage{display:flex;flex-direction:column}}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:28px}
 .flow h3{font-size:24px;font-weight:800;color:var(--pink);margin-bottom:6px}
@@ -89,7 +91,8 @@ h1,h2,h3{font-family:Kanit,"IBM Plex Sans Thai",sans-serif;line-height:1.1;text-
    <div class="call c2">ลากย้ายกรอบได้อิสระ ดึงจุดชมพูเพื่อย่อ/ขยาย</div>
    <div class="call c3">พื้นหลังโทนวัยรุ่น หรือใช้รูปของคุณเอง</div>
   </div>
-  <div class="pick" id="pickBg"><div class="lbl">ลองเปลี่ยนพื้นหลัง</div></div>
+  <div class="pick" id="pickBg"><div class="lbl">ลองเปลี่ยนพื้นหลัง หรือใช้รูปของคุณเอง</div></div>
+  <input type="file" id="ownFile" accept="image/*" hidden>
   <div class="pick" id="pickFont"><div class="lbl">ลองเปลี่ยนฟอนต์</div></div>
   <p style="font-size:13px;margin:14px 0 0">ข้อความในภาพตัวอย่างแต่งขึ้นเพื่อสาธิตเท่านั้น</p>
  </div>
@@ -163,6 +166,21 @@ function picker(el, list, apply){
   apply(0);
 }
 picker($("pickBg"), BGS, i => { $("phone").style.background = BGS[i][1]; });
+/* own photo as background: stays in the browser, nothing is uploaded */
+const own = document.createElement("button"); own.type = "button"; own.className = "own"; own.textContent = "+ รูปของฉัน"; own.setAttribute("aria-pressed", false);
+own.addEventListener("click", () => $("ownFile").click());
+$("pickBg").append(own);
+const ownNote = document.createElement("div"); ownNote.className = "note"; ownNote.textContent = "รูปจะแสดงในเครื่องคุณเท่านั้น ไม่ถูกอัปโหลด";
+$("pickBg").append(ownNote);
+let ownUrl = null;
+$("ownFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f || !f.type.startsWith("image/")) return;
+  if (ownUrl) URL.revokeObjectURL(ownUrl);
+  ownUrl = URL.createObjectURL(f);
+  $("phone").style.background = `linear-gradient(rgba(10,8,24,.30),rgba(10,8,24,.45)),url("${ownUrl}") center/cover no-repeat`;
+  $("pickBg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === own));
+  e.target.value = "";
+});
 picker($("pickFont"), FONTS, i => { $("frame").style.font = FONTS[i][1]; });
 const fr = $("frame"), ph = $("phone"); let d = null;
 fr.addEventListener("pointerdown", e => { d = {x:e.clientX, y:e.clientY, l:fr.offsetLeft, t:fr.offsetTop}; fr.setPointerCapture(e.pointerId); fr.classList.add("drag"); });
