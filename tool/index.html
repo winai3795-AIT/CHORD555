@@ -312,11 +312,12 @@ progress{width:100%;accent-color:var(--pink)}
   <div><div class="lbl">ความยาว</div><div class="seg" data-k="vlen"></div></div>
   <div><div class="lbl">เพลงประกอบ (ไม่ใส่ก็ได้)</div>
    <div class="tools" style="margin-top:0">
-    <button class="btn sm" type="button" id="vMusB">เลือกไฟล์เพลง</button>
+    <button class="btn sm" type="button" id="vMusB">เลือกไฟล์เพลง (MP3, M4A)</button>
     <button class="btn sm" type="button" id="vMusX" hidden>เอาเพลงออก</button>
-    <input type="file" id="vMus" accept="audio/*" hidden>
+    <input type="file" id="vMus" accept=".mp3,.m4a,.aac,.wav,audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/*" hidden>
    </div>
    <p class="small" id="vMusN" style="margin:6px 0 0">ยังไม่ได้ใส่เพลง</p>
+   <p class="small" style="margin:4px 0 0">บน iPhone/iPad เพลงต้องอยู่ในแอปไฟล์ (Files) เพลงจาก Apple Music ใช้ไม่ได้</p>
   </div>
   <label class="f" id="vOffW" hidden><span>เริ่มเพลงที่วินาที<output id="vOffO">0</output></span><input type="range" id="vOff" min="0" max="0" step="1" value="0"></label>
   <p class="small" id="vInfo"></p>
