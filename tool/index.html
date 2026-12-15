@@ -308,8 +308,9 @@ progress{width:100%;accent-color:var(--pink)}
  </section>
  <section class="card set" id="pVid" data-tab="vid" aria-labelledby="h-vid">
   <h2 id="h-vid">วิดีโอสั้นแนวตั้ง</h2>
-  <p class="hint">วิดีโอ 9:16 เลื่อนเนื้อเพลงขึ้นทีละท่อน แบ่งเวลาให้แต่ละท่อนเท่ากันพอดีกับความยาวที่เลือก</p>
+  <p class="hint">วิดีโอ 9:16 แบ่งเวลาให้แต่ละท่อนเท่ากันพอดีกับความยาวที่เลือก หรือเลือกให้เนื้อเพลงเลื่อนขึ้นช้าๆ ตลอดเพลง</p>
   <div><div class="lbl">ความยาว</div><div class="seg" data-k="vlen"></div></div>
+  <div><div class="lbl">การเคลื่อนไหวของเนื้อเพลง</div><div class="seg" data-k="vanim"></div></div>
   <div><div class="lbl">เพลงประกอบ (ไม่ใส่ก็ได้)</div>
    <div class="tools" style="margin-top:0">
     <button class="btn sm" type="button" id="vMusB">เลือกไฟล์เพลง (MP3, M4A)</button>
@@ -333,7 +334,7 @@ progress{width:100%;accent-color:var(--pink)}
   </div>
  </section>
  <section class="card set" id="pWork" data-tab="work" aria-labelledby="h-work">
-  <h2 id="h-work">งานของฉัน</h2>
+  <h2 id="h-work">เพลงของฉัน</h2>
   <p class="hint">เก็บงานไว้ในเครื่องนี้ แล้วเปิดกลับมาแก้ต่อได้ รวมรูปพื้นหลังที่ใส่เอง (ล้างข้อมูลเบราว์เซอร์แล้วงานจะหาย)</p>
   <div class="tools" style="margin-top:0">
    <input class="inp" id="wName" placeholder="ชื่องาน" autocomplete="off" style="flex:1 1 160px;width:auto">
@@ -365,6 +366,7 @@ const SAMPLE = `* [C]บรรทัดที่ขึ้นต้นด้ว�
 const OPTS = {
  fmt:[["tt","Story/TikTok 9:16"],["ig45","IG 4:5"],["ig11","IG 1:1"],["a4","A4"]],
  vlen:[["15","15 วินาที"],["30","30 วินาที"],["60","60 วินาที"]],
+ vanim:[["page","เลื่อนขึ้นทีละท่อน"],["roll","เลื่อนช้าๆ ขึ้นจนจบเพลง"],["ltr","สไลด์ซ้ายไปขวา"],["rtl","สไลด์ขวาไปซ้าย"],["fade","ค่อยๆ เข้มแล้วจางหาย"],["hl","ไฮไลต์บรรทัดที่ร้อง"],["throw","โยนตัวหนังสือเข้ามาทีละคำ"]],
  bg:[["neon","นีออนไนท์"],["sunset","ซันเซ็ตพาสเทล"],["aurora","ออโรร่า"],["y2k","Y2K ชมพู"],["runway","รูปรันเวย์"],["upload","รูปของฉัน"],["dark","สีเข้ม"],["paper","กระดาษขาว"],["clear","โปร่งใส"]],
  cols:[["auto","อัตโนมัติ"],["1","1 กรอบ"],["2","2 กรอบ"],["sec","แยกทุกท่อน"]],
  align:[["left","ชิดซ้าย"],["center","กึ่งกลาง"]],
@@ -379,7 +381,7 @@ const THAI_FONTS = Object.keys(FONTS).filter(k => !FONTS[k].latin);
 const CHORD_FONTS = ["montserrat","kanit","prompt","chakra","bai","mitr","itim","same"];
 const WNAME = {100:"บางมาก",200:"บางพิเศษ",300:"บาง",400:"ปกติ",500:"กลาง",600:"ค่อนข้างหนา",700:"หนา",800:"หนามาก",900:"หนาพิเศษ"};
 const DEF = {v:3,title:"ชื่อเพลง",artist:"",text:SAMPLE,fmt:"tt",bg:"neon",dim:48,cols:"auto",align:"left",chord:"#FFB347",ink:"#FFFFFF",
-  safe:false,gap:24,lf:"looped",lw:600,tf:"kanit",tw:900,cf:"montserrat",cw:800,tsz:46,lh:1.32,lock:true,ov:null,ftab:"l",tr:0,tpl:null,vlen:"15"};
+  safe:false,gap:24,lf:"looped",lw:600,tf:"kanit",tw:900,cf:"montserrat",cw:800,tsz:46,lh:1.32,lock:true,ov:null,ftab:"l",tr:0,tpl:null,vlen:"15",vanim:"page"};
 let S = {...DEF};
 try {
   const s = JSON.parse(localStorage.getItem("lyricsheet:v1") || "null");
@@ -835,7 +837,7 @@ for (const el of document.querySelectorAll(".seg")) {
       syncSw(); syncDim();
     }
     if (key === "ftab") { syncFonts(); save(); return; }
-    if (key === "vlen") { save(); vInfo(); return; }
+    if (key === "vlen" || key === "vanim") { save(); vInfo(); return; }
     if (key === "bg" || key === "fmt") { S.tpl = null; syncTpl(); }
     if (["cols","fmt"].includes(key) && S.ov) { S.ov = null; sel = null; note("เปลี่ยนรูปแบบแล้ว จัดตำแหน่งใหม่อัตโนมัติ"); }
     save(); draw();
@@ -1166,7 +1168,7 @@ let musBuf = null, musName = "", vBlob = null, vBusy = false;
 const vnote = m => { $("vNote").textContent = m; };
 function vInfo(){
   const n = parse(S.text, true).length, len = +S.vlen || 15;
-  $("vInfo").textContent = n ? `${n} ท่อน · ท่อนละประมาณ ${(len/n).toFixed(1)} วินาที` : "ยังไม่มีเนื้อเพลง";
+  $("vInfo").textContent = !n ? "ยังไม่มีเนื้อเพลง" : S.vanim === "roll" ? `${n} ท่อน · เลื่อนขึ้นต่อเนื่องจนจบใน ${len} วินาที` : `${n} ท่อน · ท่อนละประมาณ ${(len/n).toFixed(1)} วินาที`;
 }
 function syncMus(){
   $("vMusN").textContent = musBuf ? `${musName} · ${Math.round(musBuf.duration)} วินาที` : "ยังไม่ได้ใส่เพลง";
@@ -1205,8 +1207,50 @@ function vBuild(){
     const fs = Math.min(fit[i], lo*1.5), it = {id:"f"+i, kind:"frame", secs:[sec], fs, x:0, y:0};
     it.x = m.l + (boxW - sec.w*fs/R)/2; it.y = top + Math.max(0, (boxH - sec.h*fs/R)*0.4); box(it); return it;
   });
-  return {W, H, heads, frames, top};
+  let roll = null;
+  if (S.vanim === "roll" && secs.length) {
+    let fs = Math.min(64, boxW*R/colW(secs)*0.98);
+    fs = Math.min(fs, 21000/(colH(secs)/R + 2));   /* keep the tall layer inside canvas limits */
+    const it = {id:"all", kind:"frame", secs, fs, x:m.l + (boxW - colW(secs)*fs/R)/2, y:40}; box(it);
+    roll = {it, H:Math.ceil(it.bh + 80), boxBottom:H - m.b};
+  }
+  return {W, H, heads, frames, top, roll};
 }
+/* the y range of each line of a frame, in 1080-wide units, the same way drawFrame lays them out */
+function bandsOf(it){
+  const fs = it.fs, out = []; let yy = it.y;
+  it.secs.forEach((sec, si) => {
+    if (si) yy += GAP*fs;
+    for (const ln of sec.lines) {
+      const y0 = yy;
+      if (ln.note) { yy += 0.35*fs + 0.8*fs*1.3; out.push({y0:y0 + 0.35*fs, y1:yy, lyric:false}); continue; }
+      yy += (ln.chords.length ? H_CH : H_PLAIN)*fs + S.lh*fs;
+      out.push({y0, y1:yy, lyric:!!ln.t.trim()});
+    }
+  });
+  return out;
+}
+/* cut each line of a rendered verse into word-sized pieces by the gaps between letters */
+function chunkify(lay, bands, fs, k, seed){
+  const g = lay.getContext("2d"), W = lay.width, out = [], rnd = rng(seed);
+  for (const b of bands) {
+    const y0 = Math.max(0, Math.floor(b.y0*k)), y1 = Math.min(lay.height, Math.ceil(b.y1*k)), h = y1 - y0;
+    if (h < 2) continue;
+    const d = g.getImageData(0, y0, W, h).data, col = new Uint8Array(W);
+    for (let r = 0; r < h; r++) for (let c = 0; c < W; c++) if (d[(r*W + c)*4 + 3] > 20) col[c] = 1;
+    const gap = Math.max(6, fs*k*0.22); let st = -1, last = -1;
+    for (let c = 0; c <= W; c++) {
+      if (c < W && col[c]) { if (st < 0) st = c; last = c; }
+      else if (st >= 0 && (c - last > gap || c === W)) {
+        out.push({sx:Math.max(0, st - 2), sy:y0, sw:Math.min(W, last + 3) - Math.max(0, st - 2), sh:h,
+          dx:(rnd() - 0.5)*W*0.9, dy:W*0.6 + rnd()*W*0.5, rot:(rnd() - 0.5)*1.4, sc:0.8 + rnd()*0.8});
+        st = -1;
+      }
+    }
+  }
+  return out;
+}
+const backOut = p => 1 + 2.2*Math.pow(p - 1, 3) + 1.2*Math.pow(p - 1, 2);
 function pickType(){
   const L = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
   return (window.MediaRecorder && MediaRecorder.isTypeSupported && L.find(t => MediaRecorder.isTypeSupported(t))) || "";
@@ -1227,17 +1271,74 @@ $("vGo").addEventListener("click", async () => {
     await ensureFonts();
     const len = +S.vlen || 15, L = vBuild(), k = VW/1080;
     const bgC = mk(); render(bgC.getContext("2d"), k, {W:L.W, H:L.H, items:L.heads}, true, null);
-    const layers = L.frames.map(f => { const c = mk(); render(c.getContext("2d"), k, {W:L.W, H:L.H, items:[f]}, false, null, true); return c; });
-    const n = layers.length, per = len/n, trs = Math.min(0.7, per*0.3), clipY = Math.max(0, (L.top - 24)*k), D = VH - clipY;
+    const layers = L.roll ? [] : L.frames.map(f => { const c = mk(); render(c.getContext("2d"), k, {W:L.W, H:L.H, items:[f]}, false, null, true); return c; });
+    let tall = null;
+    if (L.roll) { tall = document.createElement("canvas"); tall.width = VW; tall.height = Math.ceil(L.roll.H*k); render(tall.getContext("2d"), k, {W:L.W, H:L.roll.H, items:[L.roll.it]}, false, null, true); }
+    const mode = S.vanim || "page";
+    const n = Math.max(1, layers.length), per = len/n, trs = Math.min(0.7, per*0.3), clipY = Math.max(0, (L.top - 24)*k), D = VH - clipY;
     const c = mk(), x = c.getContext("2d");
+    const hlB = mode === "hl" ? L.frames.map(f => bandsOf(f).filter(b => b.lyric)) : null;
+    const pieces = mode === "throw" ? layers.map((lay, i) => chunkify(lay, bandsOf(L.frames[i]), L.frames[i].fs, k, 7 + i*131)) : null;
+    const box2 = (bx, by, bw, bh, r) => { x.beginPath(); if (x.roundRect) x.roundRect(bx, by, bw, bh, r); else x.rect(bx, by, bw, bh); };
+    /* the line being sung stands out: a soft bar behind it, the other lines dimmed */
+    const drawHL = (i, dy, loc) => {
+      const B = hlB[i], lay = layers[i], fr = L.frames[i];
+      if (!B.length) { x.globalAlpha = 1; x.drawImage(lay, 0, dy); return; }
+      const span = Math.max(0.1, per - (i < n - 1 ? trs : 0)), q = Math.min(B.length - 0.001, Math.max(0, loc)/span*B.length), j = Math.floor(q);
+      const mv = j > 0 ? ease(Math.min(1, (q - j)/0.25)) : 1, a = B[Math.max(0, j - 1)], b = B[j];
+      const y0 = a.y0 + (b.y0 - a.y0)*mv, y1 = a.y1 + (b.y1 - a.y1)*mv;
+      const by = (y0 - 0.1*fr.fs)*k + dy, bh = (y1 - y0 + 0.1*fr.fs)*k;
+      x.globalAlpha = 0.22; x.fillStyle = S.chord; box2((fr.bx - 28)*k, by, (fr.bw + 56)*k, bh, 18*k); x.fill();
+      x.globalAlpha = 0.3; x.drawImage(lay, 0, dy);
+      x.save(); x.beginPath(); x.rect(0, by, VW, bh); x.clip(); x.globalAlpha = 1; x.drawImage(lay, 0, dy); x.restore();
+    };
+    /* words fly in one after another until the verse is full */
+    const drawThrow = (i, loc, A) => {
+      const C = pieces[i], lay = layers[i], m = C.length;
+      if (!m) { x.globalAlpha = A; x.drawImage(lay, 0, 0); return; }
+      const fly = Math.min(0.55, per*0.25), span = Math.max(0.05, (per - (i < n - 1 ? trs : 0))*0.7 - fly), step = m > 1 ? span/(m - 1) : 0;
+      C.forEach((cc, ci) => {
+        const p = Math.min(1, Math.max(0, (loc - ci*step)/fly)); if (p <= 0) return;
+        const e = backOut(p), sc = 1 + cc.sc*(1 - e);
+        x.save(); x.globalAlpha = A*Math.min(1, p*2.5);
+        x.translate(cc.sx + cc.sw/2 + cc.dx*(1 - e), cc.sy + cc.sh/2 + cc.dy*(1 - e)); x.rotate(cc.rot*(1 - e)); x.scale(sc, sc);
+        x.drawImage(lay, cc.sx, cc.sy, cc.sw, cc.sh, -cc.sw/2, -cc.sh/2, cc.sw, cc.sh); x.restore();
+      });
+    };
     const paint = t => {
       x.globalAlpha = 1; x.drawImage(bgC, 0, 0);
+      x.save(); x.beginPath(); x.rect(0, clipY, VW, VH - clipY); x.clip();
+      if (tall) {
+        /* slow continuous scroll from the first line to the last */
+        const y0 = clipY + 30, y1 = Math.min(y0, L.roll.boxBottom*k - tall.height + 40*k), a = 0.6, b = Math.max(a + 0.1, len - 1.2);
+        const u = Math.min(1, Math.max(0, (t - a)/(b - a)));
+        x.globalAlpha = Math.min(1, t/0.5); x.drawImage(tall, 0, y0 + (y1 - y0)*u);
+        x.restore(); return;
+      }
       const i = Math.min(n - 1, Math.floor(t/per)), loc = t - i*per;
       const u = i < n - 1 && loc > per - trs ? ease((loc - (per - trs))/trs) : 0;
-      x.save(); x.beginPath(); x.rect(0, clipY, VW, VH - clipY); x.clip();
-      x.globalAlpha = i === 0 ? Math.min(1, t/0.4) : 1;
-      x.drawImage(layers[i], 0, -u*D);
-      if (u > 0) { x.globalAlpha = 1; x.drawImage(layers[i + 1], 0, D - u*D); }
+      const intro = i === 0 ? ease(Math.min(1, t/trs)) : 1;
+      if (mode === "fade") {
+        /* each verse darkens in, then fades away before the next one */
+        const outA = i < n - 1 ? 1 - Math.min(1, u*2) : Math.min(1, Math.max(0, (len - t)/trs));
+        x.globalAlpha = Math.max(0, Math.min(intro, outA)); x.drawImage(layers[i], 0, 0);
+        if (u > 0.5) { x.globalAlpha = (u - 0.5)*2; x.drawImage(layers[i + 1], 0, 0); }
+      } else if (mode === "ltr" || mode === "rtl") {
+        const dir = mode === "ltr" ? 1 : -1;
+        x.globalAlpha = 1; x.drawImage(layers[i], dir*(u*VW - (1 - intro)*VW), 0);
+        if (u > 0) x.drawImage(layers[i + 1], dir*(u - 1)*VW, 0);
+      } else if (mode === "throw") {
+        drawThrow(i, loc, u > 0 ? 1 - u : 1);
+      } else if (mode === "hl") {
+        x.globalAlpha = 1;
+        const keep = x.globalAlpha; drawHL(i, -u*D, loc);
+        if (u > 0) drawHL(i + 1, D - u*D, 0);
+        x.globalAlpha = keep;
+      } else {
+        x.globalAlpha = i === 0 ? Math.min(1, t/0.4) : 1;
+        x.drawImage(layers[i], 0, -u*D);
+        if (u > 0) { x.globalAlpha = 1; x.drawImage(layers[i + 1], 0, D - u*D); }
+      }
       x.restore();
     };
     paint(0);
@@ -1351,7 +1452,7 @@ $("wNew").addEventListener("click", () => {
 syncSw(); syncDim(); syncFonts(); syncKey(); buildTpl(); vInfo(); listWorks();
 
 /* ---------- phone layout: pinned preview, tabs, resizable split ---------- */
-const TABS = [["lyr","เนื้อเพลง"],["tpl","เทมเพลต"],["font","ฟอนต์"],["look","ขนาด/พื้นหลัง"],["pos","จัดวาง"],["exp","บันทึก/แชร์"],["vid","วิดีโอ"],["work","งานของฉัน"]];
+const TABS = [["lyr","เนื้อเพลง"],["tpl","เทมเพลต"],["font","ฟอนต์"],["look","ขนาด/พื้นหลัง"],["pos","จัดวาง"],["exp","บันทึก/แชร์"],["vid","วิดีโอ"],["work","เพลงของฉัน"]];
 if (!TABS.some(t => t[0] === S.mtab)) S.mtab = "lyr";
 $("mtabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${S.mtab === k}">${l}</button>`).join("");
 function showTab(k){
