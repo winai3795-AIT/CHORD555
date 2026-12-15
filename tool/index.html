@@ -107,9 +107,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .in-line .linebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#06C755;color:#fff;padding:10px 14px;font:600 14px/1.45 "IBM Plex Sans Thai",system-ui,sans-serif}
 .linebar p{margin:0;flex:1 1 220px}.linebar small{display:block;font-weight:400;opacity:.92}
 .linebar a{background:#fff;color:#06C755;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
-.top{padding:18px max(4vw,16px) 6px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.top h1{margin:0;font:600 clamp(22px,4vw,30px)/1.1 "IBM Plex Sans Thai",sans-serif}
-.top p{margin:0;color:var(--mut);font-size:14px}
+.top{padding:8px max(4vw,16px) 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:nowrap;max-width:1240px;margin:0 auto}
+.top h1{margin:0;font:600 18px/1.2 "IBM Plex Sans Thai",sans-serif;white-space:nowrap}
+.top p{margin:0;color:var(--mut);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a{color:var(--pink);font-size:13px;white-space:nowrap;margin-left:auto}
+.mtabs{display:flex;gap:4px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:1 0 auto;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mtabs button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.edit>.card:not(.on){display:none}
+.edit>.mtabs{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;margin-bottom:-6px}
 .app{display:grid;gap:18px;padding:12px max(4vw,16px) 40px;max-width:1240px;margin:0 auto;grid-template-areas:"view" "edit"}
 .view{grid-area:view}.edit{grid-area:edit;display:grid;gap:16px}
 .zw{position:relative;display:flex;overflow:auto;height:var(--pv,66vh);border-radius:18px;border:1px solid var(--line);overscroll-behavior:contain;
@@ -122,7 +129,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 #zO{min-width:46px;text-align:center;font-size:13px;font-weight:600}
 .stat{flex:1 1 160px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);text-align:right}
 .stat b{color:var(--ink);font-weight:600}.warn{color:var(--pink)}
-.grip{display:none}.mtabs{display:none}
+.grip{display:none}
 .hint{margin:0;font-size:13px;color:var(--mut)}
 .selrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .selrow b{flex:1 1 140px;font-weight:600;font-size:15px}
@@ -147,22 +154,19 @@ input[type=range]{width:100%;accent-color:var(--pink);min-height:32px}
  .zw{height:min(66vh,760px)}
 }
 @media(max-width:899px){
- .top{padding:8px 12px 0}.top h1{font-size:18px}.top p{font-size:12.5px}
+ .top{padding:4px 10px 0}.top h1{font-size:15px}.top p{display:none}
  .app{padding:0 0 calc(24px + env(safe-area-inset-bottom));gap:0}
  .view{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 10px 0;box-shadow:0 8px 16px -12px rgba(0,0,0,.35)}
- .zw{height:var(--pv,42vh);border-radius:14px}
- .zbar{margin-top:6px}
+ .zw{height:var(--pv,38vh);border-radius:14px}
+ .zbar{margin-top:4px;gap:4px}
+ .zb{min-width:34px;min-height:34px;font-size:18px}
  .grip{display:flex;justify-content:center;align-items:center;height:22px;cursor:ns-resize;touch-action:none}
  .grip span{width:44px;height:5px;border-radius:3px;background:var(--line)}
- .mtabs{display:flex;gap:4px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
- .mtabs button{flex:1 0 auto;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
- .mtabs button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
  .edit{padding:10px 10px 0;gap:10px}
- .edit>.card:not(.on){display:none}
  .edit>.card{padding:14px}
 }
 </style>
-<header class="top"><h1>จัดหน้าเนื้อเพลง + คอร์ด</h1><p>วางเนื้อเพลงของคุณ จัดวางเองได้อิสระ แล้วบันทึกเป็นภาพหรือ PDF · <a href="../" style="color:var(--pink)">ดูวิธีใช้</a></p></header>
+<header class="top"><h1>จัดหน้าเนื้อเพลง + คอร์ด</h1><p>วางเนื้อเพลง จัดวางเอง แล้วบันทึกเป็นภาพ วิดีโอ หรือ PDF</p><a href="../">วิธีใช้</a></header>
 <main class="app">
 <section class="view" aria-label="ภาพตัวอย่างและการจัดวาง">
  <div class="zw" id="zw"><canvas id="cv" width="1080" height="1920" tabindex="0" aria-label="ภาพเนื้อเพลง แตะเพื่อเลือกกรอบ ลากเพื่อย้าย ใช้สองนิ้วเพื่อซูม"></canvas></div>
@@ -205,6 +209,19 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
 .fo span{font-size:22px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fo small{font:12px/1.3 "IBM Plex Sans Thai",sans-serif;color:var(--mut)}
 .fo[aria-pressed=true]{border-color:var(--pink);background:var(--soft)}
+.key{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 10px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.key b{font-size:15px;min-width:110px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.tp{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:6px;cursor:pointer;display:grid;gap:4px;text-align:center}
+.tp canvas{width:100%;aspect-ratio:9/16;border-radius:9px;display:block}
+.tp small{font-size:12.5px;font-weight:600}
+.tp[aria-pressed=true]{border-color:var(--pink);background:var(--soft)}
+.works{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.works li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.works li div{flex:1;min-width:0}.works li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.works li small{color:var(--mut);font-size:12.5px}
+#vOut video{width:min(100%,260px);border-radius:12px;display:block;margin:8px auto;background:#000}
+progress{width:100%;accent-color:var(--pink)}
 </style>
 <div class="edit">
  <section class="card" id="pLyr" data-tab="lyr" aria-labelledby="h-lyr">
@@ -213,7 +230,13 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
    <label class="f">ชื่อเพลง<input class="inp" id="title" autocomplete="off"></label>
    <label class="f">ศิลปิน (ไม่ใส่ก็ได้)<input class="inp" id="artist" autocomplete="off"></label>
   </div>
-  <p class="small" style="margin:10px 0 4px">ข้อความในช่องด้านล่างเป็นตัวอย่างวิธีใช้ ลบแล้ววางเนื้อเพลงของคุณได้เลย</p>
+  <div class="key" role="group" aria-label="เปลี่ยนคีย์">
+   <b id="keyO">คีย์ –</b>
+   <button class="btn sm" type="button" id="trDn" aria-label="ลดคีย์ครึ่งเสียง">−½ เสียง</button>
+   <button class="btn sm" type="button" id="trUp" aria-label="เพิ่มคีย์ครึ่งเสียง">+½ เสียง</button>
+   <button class="btn sm" type="button" id="trRe">คืนคีย์เดิม</button>
+  </div>
+  <p class="small" style="margin:6px 0 4px">ข้อความในช่องด้านล่างเป็นตัวอย่างวิธีใช้ ลบแล้ววางเนื้อเพลงของคุณได้เลย</p>
   <textarea class="inp" id="lyr" spellcheck="false" aria-label="เนื้อเพลงพร้อมคอร์ด"></textarea>
   <div class="chips" id="chips" aria-label="แทรกคอร์ดตรงเคอร์เซอร์"></div>
   <div class="tools">
@@ -235,8 +258,14 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
    <li>เลือก "แยกทุกท่อน" ในส่วนหน้าตา เพื่อให้แต่ละท่อนเป็นกรอบแยก ลากจัดวางได้ทีละท่อน</li>
   </ul></details>
  </section>
+ <section class="card set" id="pTpl" data-tab="tpl" aria-labelledby="h-tpl">
+  <h2 id="h-tpl">เทมเพลตสำเร็จรูป</h2>
+  <p class="hint">แตะครั้งเดียว เปลี่ยนพื้นหลัง สี และฟอนต์ให้ทั้งชุด เนื้อเพลงและตำแหน่งยังอยู่เหมือนเดิม</p>
+  <div class="tpls" id="tpls" role="group" aria-label="เลือกเทมเพลต"></div>
+ </section>
  <section class="card set" id="pFont" data-tab="font" aria-labelledby="h-font">
-  <h2 id="h-font">ตัวอักษร</h2>
+  <h2 id="h-font">ฟอนต์</h2>
+  <p class="hint">เลือกก่อนว่าจะเปลี่ยนฟอนต์ของชื่อเพลง เนื้อเพลง หรือคอร์ด แล้วแตะฟอนต์ที่ชอบ</p>
   <div class="seg" data-k="ftab"></div>
   <div class="fonts" id="fonts" role="group" aria-label="เลือกฟอนต์"></div>
   <label class="f"><span>ความหนา<output id="wO"></output></span><input type="range" id="wR" min="100" max="900" step="100"></label>
@@ -255,7 +284,7 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
   <div><div class="lbl">แบ่งกรอบเนื้อเพลง</div><div class="seg" data-k="cols"></div></div>
   <label class="f">ระยะห่างระหว่างกรอบ (ตอนจัดอัตโนมัติ) <input type="range" id="gap" min="0" max="120" step="2"></label>
   <div><div class="lbl">จัดแนวเนื้อเพลงในกรอบ</div><div class="seg" data-k="align"></div></div>
-  <label class="chk"><input type="checkbox" id="safe"> เว้นขอบไว้ให้ปุ่มและแคปชันของ TikTok</label>
+  <label class="chk"><input type="checkbox" id="safe"> เว้นขอบไว้ให้ปุ่มและแคปชันของ TikTok / Story</label>
  </section>
  <section class="card set" id="pPos" data-tab="pos" aria-label="จัดวางและขนาด">
   <p class="hint">แตะตัวหนังสือในภาพเพื่อเลือก · ลากเพื่อย้าย · ลากจุดชมพูที่มุมเพื่อย่อ/ขยาย · ใช้สองนิ้วเพื่อซูมภาพ</p>
@@ -267,12 +296,50 @@ details ul{margin:6px 0 0;padding-left:18px;color:var(--mut)}details code{color:
   <label class="chk"><input type="checkbox" id="lock"> ทุกกรอบเนื้อเพลงขนาดเท่ากัน</label>
  </section>
  <section class="card set" id="pExp" data-tab="exp" aria-label="บันทึกไฟล์">
+  <h2>บันทึกและแชร์ภาพ</h2>
+  <button class="btn main" id="xShare" type="button" style="width:100%">แชร์ภาพไป LINE, Facebook, TikTok</button>
+  <p class="hint">บนมือถือ จะเปิดเมนูแชร์ของเครื่อง แล้วเลือกแอปที่ต้องการได้เลย</p>
   <div class="exp">
-   <button class="btn main" id="xJpg" type="button">บันทึก JPG</button>
+   <button class="btn" id="xJpg" type="button">บันทึก JPG</button>
    <button class="btn" id="xPng" type="button">บันทึก PNG</button>
    <button class="btn" id="xPdf" type="button">บันทึก PDF</button>
   </div>
   <p class="note" id="xNote" role="status"></p>
+ </section>
+ <section class="card set" id="pVid" data-tab="vid" aria-labelledby="h-vid">
+  <h2 id="h-vid">วิดีโอสั้นแนวตั้ง</h2>
+  <p class="hint">วิดีโอ 9:16 เลื่อนเนื้อเพลงขึ้นทีละท่อน แบ่งเวลาให้แต่ละท่อนเท่ากันพอดีกับความยาวที่เลือก</p>
+  <div><div class="lbl">ความยาว</div><div class="seg" data-k="vlen"></div></div>
+  <div><div class="lbl">เพลงประกอบ (ไม่ใส่ก็ได้)</div>
+   <div class="tools" style="margin-top:0">
+    <button class="btn sm" type="button" id="vMusB">เลือกไฟล์เพลง</button>
+    <button class="btn sm" type="button" id="vMusX" hidden>เอาเพลงออก</button>
+    <input type="file" id="vMus" accept="audio/*" hidden>
+   </div>
+   <p class="small" id="vMusN" style="margin:6px 0 0">ยังไม่ได้ใส่เพลง</p>
+  </div>
+  <label class="f" id="vOffW" hidden><span>เริ่มเพลงที่วินาที<output id="vOffO">0</output></span><input type="range" id="vOff" min="0" max="0" step="1" value="0"></label>
+  <p class="small" id="vInfo"></p>
+  <button class="btn main" id="vGo" type="button">สร้างวิดีโอ</button>
+  <progress id="vProg" max="1" value="0" hidden></progress>
+  <p class="note" id="vNote" role="status">ระหว่างสร้าง เปิดหน้านี้ค้างไว้ อย่าล็อกจอ ใช้เวลาเท่ากับความยาววิดีโอ</p>
+  <div id="vOut" hidden>
+   <video id="vVid" controls playsinline></video>
+   <div class="exp" style="grid-template-columns:1fr 1fr">
+    <button class="btn main" id="vShare" type="button">แชร์วิดีโอ</button>
+    <button class="btn" id="vSave" type="button">บันทึกวิดีโอ</button>
+   </div>
+  </div>
+ </section>
+ <section class="card set" id="pWork" data-tab="work" aria-labelledby="h-work">
+  <h2 id="h-work">งานของฉัน</h2>
+  <p class="hint">เก็บงานไว้ในเครื่องนี้ แล้วเปิดกลับมาแก้ต่อได้ รวมรูปพื้นหลังที่ใส่เอง (ล้างข้อมูลเบราว์เซอร์แล้วงานจะหาย)</p>
+  <div class="tools" style="margin-top:0">
+   <input class="inp" id="wName" placeholder="ชื่องาน" autocomplete="off" style="flex:1 1 160px;width:auto">
+   <button class="btn main sm" type="button" id="wSave">บันทึกงานนี้</button>
+  </div>
+  <ul class="works" id="wList"></ul>
+  <button class="btn sm" type="button" id="wNew">เริ่มงานใหม่</button>
  </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -295,12 +362,15 @@ const SAMPLE = `* [C]บรรทัดที่ขึ้นต้นด้ว�
 
 ( ซ้ำ * ) × 2`;
 const OPTS = {
- fmt:[["tt","TikTok 9:16"],["a4","A4"]],
+ fmt:[["tt","Story/TikTok 9:16"],["ig45","IG 4:5"],["ig11","IG 1:1"],["a4","A4"]],
+ vlen:[["15","15 วินาที"],["30","30 วินาที"],["60","60 วินาที"]],
  bg:[["neon","นีออนไนท์"],["sunset","ซันเซ็ตพาสเทล"],["aurora","ออโรร่า"],["y2k","Y2K ชมพู"],["runway","รูปรันเวย์"],["upload","รูปของฉัน"],["dark","สีเข้ม"],["paper","กระดาษขาว"],["clear","โปร่งใส"]],
  cols:[["auto","อัตโนมัติ"],["1","1 กรอบ"],["2","2 กรอบ"],["sec","แยกทุกท่อน"]],
  align:[["left","ชิดซ้าย"],["center","กึ่งกลาง"]],
  ftab:[["t","ชื่อเพลง"],["l","เนื้อเพลง"],["c","คอร์ด"]]
 };
+const FMT_H = {tt:1920, ig45:1350, ig11:1080, a4:1527};
+const fmtH = () => FMT_H[S.fmt] || 1920;
 const SW_CHD = ["#FFB347","#FFD84D","#FF6FA8","#7FE0FF","#9BFF8A","#D4561C"];
 const SW_INK = ["#FFFFFF","#FFF3C4","#FFD1E6","#CFF4FF","#1D1A22"];
 const CHORDS = ["C","D","Dm","E","Em","F","F#m","G","G7","A","Am","Bm","Bb","Gm"];
@@ -308,7 +378,7 @@ const THAI_FONTS = Object.keys(FONTS).filter(k => !FONTS[k].latin);
 const CHORD_FONTS = ["montserrat","kanit","prompt","chakra","bai","mitr","itim","same"];
 const WNAME = {100:"บางมาก",200:"บางพิเศษ",300:"บาง",400:"ปกติ",500:"กลาง",600:"ค่อนข้างหนา",700:"หนา",800:"หนามาก",900:"หนาพิเศษ"};
 const DEF = {v:3,title:"ชื่อเพลง",artist:"",text:SAMPLE,fmt:"tt",bg:"neon",dim:48,cols:"auto",align:"left",chord:"#FFB347",ink:"#FFFFFF",
-  safe:false,gap:24,lf:"looped",lw:600,tf:"kanit",tw:900,cf:"montserrat",cw:800,tsz:46,lh:1.32,lock:true,ov:null,ftab:"l"};
+  safe:false,gap:24,lf:"looped",lw:600,tf:"kanit",tw:900,cf:"montserrat",cw:800,tsz:46,lh:1.32,lock:true,ov:null,ftab:"l",tr:0,tpl:null,vlen:"15"};
 let S = {...DEF};
 try {
   const s = JSON.parse(localStorage.getItem("lyricsheet:v1") || "null");
@@ -317,6 +387,7 @@ try {
     if (!s.v) { if (S.bg === "runway") S.bg = "neon"; }
     if (s.tsize) { S.tsz = {s:46, m:66, l:92, none:46}[s.tsize] || 46; delete S.tsize; }
     if (!FONTS[S.lf]) S.lf = "looped"; if (!FONTS[S.tf]) S.tf = "kanit"; if (!FONTS[S.cf] && S.cf !== "same") S.cf = "montserrat";
+    if (!FMT_H[S.fmt]) S.fmt = "tt";
     S.v = 3;
   }
 } catch (e) {}
@@ -407,7 +478,7 @@ function measured(){
 
 /* ---------- layout: auto, then the person's own moves on top ---------- */
 function plan(){
-  const W = 1080, H = S.fmt === "a4" ? 1527 : 1920;
+  const W = 1080, H = fmtH();
   const m = {l:48, r:48 + (S.safe ? 110 : 0), t:S.safe ? 130 : 64, b:S.safe ? 300 : 60};
   const T = S.tsz, showT = !!S.title.trim(), showA = !!S.artist.trim();
   const head = (showT ? T*1.22 : 0) + (showA ? T*0.46*1.5 : 0) + (showT || showA ? T*0.38 : 0);
@@ -554,10 +625,10 @@ function drawFrame(ctx, k, it, light, ink, dimInk){
     }
   });
 }
-function render(ctx, k, p, jpg, ui){
+function render(ctx, k, p, jpg, ui, noBg){
   const light = S.bg === "paper";
   ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,p.W,p.H);
-  drawBg(ctx, p.W, p.H, jpg);
+  if (!noBg) drawBg(ctx, p.W, p.H, jpg);
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   const ink = light && S.ink.toUpperCase() === "#FFFFFF" ? "#1d1a22" : S.ink;
   const dimInk = light ? "rgba(29,26,34,.55)" : "rgba(255,255,255,.7)";
@@ -594,7 +665,7 @@ function drawUi(ctx, p, ui){
 
 /* ---------- preview + direct manipulation ---------- */
 const cv = $("cv"); let P = null, ready = false, tmr = 0, raf = 0, sel = null, drag = null, guide = null;
-const baseW = () => P ? P.W : 1080, baseH = () => P ? P.H : (S.fmt === "a4" ? 1527 : 1920);
+const baseW = () => P ? P.W : 1080, baseH = () => P ? P.H : fmtH();
 const hScale = () => baseW() / Math.max(1, cv.getBoundingClientRect().width);
 let lastBase = "";
 function draw(){
@@ -610,7 +681,7 @@ function draw(){
   $("st1").innerHTML = `ตัวอักษร <b>${fsz.toFixed(1)} px</b> · ${fr.length} กรอบ · ${S.ov ? "จัดเอง" : "จัดอัตโนมัติ"}`;
   $("st2").textContent = out ? "บางส่วนเลยขอบภาพ" : fsz && fsz < 19 ? "ตัวเล็กมาก ลองแยกกรอบ หรือใช้ A4" : "";
   $("st2").className = "warn";
-  syncSel();
+  syncSel(); vInfo();
 }
 const later = () => { clearTimeout(tmr); tmr = setTimeout(draw, 120); };
 const frameDraw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
@@ -763,13 +834,22 @@ for (const el of document.querySelectorAll(".seg")) {
       syncSw(); syncDim();
     }
     if (key === "ftab") { syncFonts(); save(); return; }
+    if (key === "vlen") { save(); vInfo(); return; }
+    if (key === "bg" || key === "fmt") { S.tpl = null; syncTpl(); }
     if (["cols","fmt"].includes(key) && S.ov) { S.ov = null; sel = null; note("เปลี่ยนรูปแบบแล้ว จัดตำแหน่งใหม่อัตโนมัติ"); }
     save(); draw();
   });
 }
+let userBlob = null;
+function setUserBg(blob){
+  return new Promise(res => {
+    if (!blob) { imgUser = null; userBlob = null; res(); return; }
+    const im = new Image(); im.onload = () => { imgUser = im; userBlob = blob; res(); }; im.onerror = () => res(); im.src = URL.createObjectURL(blob);
+  });
+}
 $("file").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
-  const im = new Image(); im.onload = () => { imgUser = im; S.bg = "upload"; draw(); }; im.src = URL.createObjectURL(f);
+  setUserBg(f).then(() => { S.bg = "upload"; syncSegs(); syncDim(); save(); draw(); idbPut("cur", {id:"cur", bg:f}).catch(() => {}); });
 });
 document.querySelector('.seg[data-k=bg]').addEventListener("click", e => {
   const i = e.target.closest("label")?.querySelector("input");
@@ -817,7 +897,7 @@ $("lh").addEventListener("input", e => { S.lh = +e.target.value; $("lhO").textCo
 /* ---------- text editing ---------- */
 for (const id of ["title","artist"]) { $(id).value = S[id]; $(id).addEventListener("input", e => { S[id] = e.target.value; save(); later(); }); }
 const ta = $("lyr"); ta.value = S.text;
-ta.addEventListener("input", () => { S.text = ta.value; save(); later(); });
+ta.addEventListener("input", () => { S.text = ta.value; save(); later(); clearTimeout(ta.kt); ta.kt = setTimeout(syncKey, 400); });
 function insert(str){
   ta.focus();
   if (!document.execCommand || !document.execCommand("insertText", false, str)) ta.setRangeText(str, ta.selectionStart, ta.selectionEnd, "end");
@@ -828,8 +908,8 @@ $("chips").addEventListener("pointerdown", e => { if (e.target.dataset.c) e.prev
 $("chips").addEventListener("click", e => { const c = e.target.dataset.c; if (c) insert(`[${c}]`); });
 $("custB").addEventListener("click", () => { const c = $("cust").value.trim().replace(/[\[\]\s]/g,""); if (c) insert(`[${c}]`); });
 $("star").addEventListener("click", () => { const p = ta.selectionStart, s = ta.value.lastIndexOf("\n", p-1) + 1; ta.setSelectionRange(s, s); insert("* "); });
-$("clr").addEventListener("click", () => { ta.value = ""; S.text = ""; save(); draw(); ta.focus(); });
-$("demo").addEventListener("click", () => { ta.value = SAMPLE; S.text = SAMPLE; save(); draw(); });
+$("clr").addEventListener("click", () => { ta.value = ""; S.text = ""; S.tr = 0; save(); syncKey(); draw(); ta.focus(); });
+$("demo").addEventListener("click", () => { ta.value = SAMPLE; S.text = SAMPLE; S.tr = 0; save(); syncKey(); draw(); });
 
 /* ---------- chords-above-lyrics -> [X] inline ---------- */
 const ZW = /[ัิ-ฺ็-๎]/, AFTER = /[ะาำๅๆ]/, LEAD = /[เ-ไ]/;
@@ -898,7 +978,7 @@ async function out(kind){
     else {
       if (!window.jspdf) { note("โหลดตัวสร้าง PDF ไม่สำเร็จ ลองรีเฟรชหน้า"); return; }
       const opaque = !["clear","paper"].includes(S.bg), c = big(opaque);
-      const doc = new window.jspdf.jsPDF({orientation:"portrait", unit:"mm", format:S.fmt === "a4" ? "a4" : [108,192], compress:true});
+      const doc = new window.jspdf.jsPDF({orientation:"portrait", unit:"mm", format:S.fmt === "a4" ? "a4" : [108, fmtH()/10], compress:true});
       const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
       doc.addImage(c.toDataURL(opaque ? "image/jpeg" : "image/png", 0.92), opaque ? "JPEG" : "PNG", 0, 0, W, H, undefined, "FAST");
       blob = doc.output("blob"); name = fileBase() + ".pdf";
@@ -911,21 +991,21 @@ async function out(kind){
 }
 async function deliver(blob, name, kind){
   if (document.documentElement.classList.contains("in-line")) {
-    if (kind === "pdf") { note("LINE บันทึก PDF ไม่ได้ กด “เปิดในเบราว์เซอร์” ที่แถบสีเขียวด้านบนก่อน"); return; }
+    if (kind === "pdf" || kind === "video") { note("LINE บันทึก PDF หรือวิดีโอไม่ได้ กด “เปิดในเบราว์เซอร์” ที่แถบสีเขียวด้านบนก่อน"); return; }
     showImg(URL.createObjectURL(blob)); note("LINE บันทึกไฟล์ไม่ได้ ลองกดค้างที่รูป หรือกด “เปิดในเบราว์เซอร์” ที่แถบสีเขียวด้านบน"); return;
   }
   if (dl) { await dl.save({filename:name, data:blob}); note(`บันทึก ${name} แล้ว`); return; }
   const file = new File([blob], name, {type:blob.type});
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})) {
-    try { await navigator.share({files:[file], title:name}); note(kind === "pdf" ? "เลือกแอปหรือ “บันทึกไปยังไฟล์” จากเมนูแชร์" : "เลือก “บันทึกรูปภาพ” จากเมนูแชร์เพื่อเก็บลงอัลบั้ม"); return; }
+    try { await navigator.share({files:[file], title:name}); note(kind === "pdf" ? "เลือกแอปหรือ “บันทึกไปยังไฟล์” จากเมนูแชร์" : kind === "video" ? "เลือก “บันทึกวิดีโอ” จากเมนูแชร์เพื่อเก็บลงอัลบั้ม" : "เลือก “บันทึกรูปภาพ” จากเมนูแชร์เพื่อเก็บลงอัลบั้ม"); return; }
     catch (e) { if (e && e.name === "AbortError") { note("ยกเลิกแล้ว"); return; } }
   }
   const url = URL.createObjectURL(blob), a = document.createElement("a");
   a.href = url; a.download = name; a.rel = "noopener"; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  note(ios && kind !== "pdf" ? `ดาวน์โหลด ${name} แล้ว · ถ้าไม่เห็นไฟล์ กดค้างที่รูปที่เปิดขึ้นเพื่อบันทึก` : `ดาวน์โหลด ${name} แล้ว`);
-  if (ios && kind !== "pdf") showImg(URL.createObjectURL(blob));
+  note(ios && (kind === "jpg" || kind === "png") ? `ดาวน์โหลด ${name} แล้ว · ถ้าไม่เห็นไฟล์ กดค้างที่รูปที่เปิดขึ้นเพื่อบันทึก` : `ดาวน์โหลด ${name} แล้ว`);
+  if (ios && (kind === "jpg" || kind === "png")) showImg(URL.createObjectURL(blob));
 }
 function showImg(url){
   let o = $("ov");
@@ -942,30 +1022,354 @@ $("xJpg").addEventListener("click", () => out("jpg"));
 $("xPng").addEventListener("click", () => out("png"));
 $("xPdf").addEventListener("click", () => out("pdf"));
 
+/* ---------- refresh every control from S (after a template, opening a work, new work) ---------- */
+function syncSegs(){
+  for (const el of document.querySelectorAll(".seg")) {
+    const key = el.dataset.k;
+    for (const i of el.querySelectorAll("input")) i.checked = String(S[key]) === i.value;
+    segSync(el);
+  }
+}
+function syncAll(){
+  $("title").value = S.title; $("artist").value = S.artist; if (ta.value !== S.text) ta.value = S.text;
+  $("gap").value = S.gap; $("dim").value = S.dim; $("safe").checked = S.safe;
+  $("lh").value = S.lh; $("lhO").textContent = S.lh.toFixed(2);
+  syncSegs(); syncSw(); syncDim(); syncFonts(); syncKey(); syncTpl(); vInfo();
+}
+
+/* ---------- 1. change key, half a step at a time, for the whole song ---------- */
+const NOTE = {C:0,"B#":0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,Fb:4,"E#":5,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,Cb:11};
+const NM = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"], NMm = ["C","C#","D","D#","E","F","F#","G","G#","A","Bb","B"];
+const ROOT_RE = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/;
+const isMinor = suf => /^m(?!aj)/.test(suf);
+function isChord(c){
+  const m = ROOT_RE.exec(c); if (!m || NOTE[m[1]] == null) return false;
+  return m[2].replace(/[^A-Za-z]+/g, " ").trim().split(" ").filter(Boolean)
+    .every(w => /^(m|M|maj|min|dim|aug|sus|add|b|madd|msus|mmaj|o)$/.test(w));
+}
+const trN = (r, n, minor) => (minor ? NMm : NM)[((NOTE[r] + n) % 12 + 12) % 12];
+function trChord(c, n){
+  const m = ROOT_RE.exec(c); if (!m || NOTE[m[1]] == null) return c;
+  return trN(m[1], n, isMinor(m[2])) + m[2] + (m[3] ? "/" + (NOTE[m[3]] != null ? trN(m[3], n, true) : m[3]) : "");
+}
+function trText(text, n){
+  return text.split("\n").map(line => {
+    if (line.includes("[")) return line.replace(/\[([^\]\s]{1,10})\]/g, (a, c) => isChord(c) ? `[${trChord(c, n)}]` : a);
+    const body = line.replace(/^\s*\*\s*/, "");
+    if (body.trim() && chordRow(body)) return line.replace(/[A-G][#b]?[^\s|:()×,]*/g, w => CH_RE.test(w) ? trChord(w, n) : w);
+    return line;
+  }).join("\n");
+}
+function songKey(){
+  for (const line of S.text.split("\n")) {
+    const re = /\[([^\]\s]{1,10})\]/g; let m;
+    while ((m = re.exec(line))) if (isChord(m[1])) return m[1];
+    const body = line.replace(/^\s*\*\s*/, "");
+    if (!line.includes("[") && body.trim() && chordRow(body)) { const w = body.split(/[\s|:()×,]+/).find(x => CH_RE.test(x)); if (w) return w; }
+  }
+  return null;
+}
+function syncKey(){
+  const c = songKey(), m = c && ROOT_RE.exec(c);
+  const k = m ? m[1] + (isMinor(m[2]) ? "m" : "") : "–";
+  const t = S.tr || 0;
+  $("keyO").textContent = `คีย์ ${k}` + (t ? ` (${t > 0 ? "ขึ้น" : "ลง"} ${Math.abs(t)} ครึ่งเสียง)` : "");
+  $("trRe").disabled = !t;
+}
+function transpose(n){
+  if (!n) return;
+  if (!songKey()) { note("ยังไม่พบคอร์ดในเนื้อเพลง ใส่คอร์ดแบบ [Am] ก่อน"); return; }
+  S.text = trText(S.text, n); ta.value = S.text;
+  S.tr = ((S.tr || 0) + n) % 12; save(); syncKey(); draw();
+}
+$("trUp").addEventListener("click", () => transpose(1));
+$("trDn").addEventListener("click", () => transpose(-1));
+$("trRe").addEventListener("click", () => transpose(-(S.tr || 0)));
+
+/* ---------- 5. one-tap templates: background + colours + fonts ---------- */
+const TPL = [
+  {id:"neon", n:"นีออนคอนเสิร์ต", bg:"neon", ink:"#FFFFFF", chord:"#FFB347", lf:"looped", lw:600, tf:"kanit", tw:900, cf:"montserrat", cw:800},
+  {id:"sunset", n:"ซันเซ็ตหวาน", bg:"sunset", ink:"#FFFFFF", chord:"#FFD84D", lf:"mali", lw:500, tf:"charm", tw:700, cf:"kanit", cw:700},
+  {id:"aurora", n:"ออโรร่าชิล", bg:"aurora", ink:"#CFF4FF", chord:"#9BFF8A", lf:"prompt", lw:400, tf:"mitr", tw:700, cf:"bai", cw:700},
+  {id:"y2k", n:"Y2K ป๊อป", bg:"y2k", ink:"#FFFFFF", chord:"#FFD84D", lf:"itim", lw:400, tf:"chonburi", tw:400, cf:"montserrat", cw:900},
+  {id:"paper", n:"สมุดโน้ต", bg:"paper", ink:"#1D1A22", chord:"#D4561C", lf:"sarabun", lw:500, tf:"pridi", tw:700, cf:"montserrat", cw:700},
+  {id:"night", n:"ดำเรียบหรู", bg:"dark", ink:"#FFF3C4", chord:"#FF6FA8", lf:"anuphan", lw:500, tf:"prompt", tw:900, cf:"chakra", cw:700},
+  {id:"marker", n:"ปากกาเมจิก", bg:"aurora", ink:"#FFFFFF", chord:"#FFB347", lf:"sriracha", lw:400, tf:"sriracha", tw:400, cf:"same", cw:800},
+  {id:"stage", n:"เวทีรันเวย์", bg:"runway", dim:55, ink:"#FFFFFF", chord:"#7FE0FF", lf:"kanit", lw:500, tf:"kanit", tw:900, cf:"montserrat", cw:800}
+];
+function buildTpl(){
+  $("tpls").innerHTML = TPL.map(t => `<button type="button" class="tp" data-id="${t.id}" aria-pressed="${S.tpl === t.id}"><canvas width="180" height="320" aria-hidden="true"></canvas><small>${t.n}</small></button>`).join("");
+}
+function syncTpl(){ for (const b of $("tpls").children) b.setAttribute("aria-pressed", b.dataset.id === S.tpl); }
+function drawTplText(){
+  const keep = {bg:S.bg, dim:S.dim};
+  for (const b of $("tpls").children) {
+    const t = TPL.find(x => x.id === b.dataset.id), c = b.querySelector("canvas"), x = c.getContext("2d"), k = c.width/1080;
+    x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 1080, 1920);
+    S.bg = t.bg; S.dim = t.dim ?? 48; drawBg(x, 1080, 1920, true);
+    const light = t.bg === "paper", cf = t.cf === "same" ? t.lf : t.cf;
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    x.font = `${near(t.tf, t.tw)} 170px "S-${t.tf}", TitleK, sans-serif`; x.fillStyle = light ? "#1d1a22" : "#FFFFFF"; x.fillText("เพลงรัก", 540, 620);
+    x.font = `${near(cf, t.cw)} 120px "S-${cf}", ChordM, sans-serif`; x.fillStyle = t.chord; x.fillText("Am   F   G", 540, 960);
+    x.font = `${near(t.lf, t.lw)} 130px "S-${t.lf}", LyricL, sans-serif`; x.fillStyle = t.ink; x.fillText("ฉันรักเธอ", 540, 1130);
+    x.font = `${near(cf, t.cw)} 120px "S-${cf}", ChordM, sans-serif`; x.fillStyle = t.chord; x.fillText("C   Em", 540, 1380);
+    x.font = `${near(t.lf, t.lw)} 130px "S-${t.lf}", LyricL, sans-serif`; x.fillStyle = t.ink; x.fillText("ทุกวัน", 540, 1550);
+  }
+  S.bg = keep.bg; S.dim = keep.dim;
+}
+let tplFontsP = null;
+function loadTplFonts(){
+  if (!tplFontsP) tplFontsP = Promise.all(TPL.flatMap(t => {
+    const cf = t.cf === "same" ? t.lf : t.cf;
+    return [[t.tf, t.tw], [cf, t.cw], [t.lf, t.lw]].map(([f, w]) => document.fonts.load(`${near(f, w)} 40px "S-${f}"`, "เพลงรัก AmFG"));
+  })).catch(() => {}).then(() => { if (ready) drawTplText(); });
+  return tplFontsP;
+}
+$("tpls").addEventListener("click", e => {
+  const b = e.target.closest(".tp"); if (!b) return;
+  const t = TPL.find(x => x.id === b.dataset.id);
+  for (const k of ["bg","ink","chord","lf","lw","tf","tw","cf","cw"]) S[k] = t[k];
+  if (t.dim != null) S.dim = t.dim;
+  S.tpl = t.id; save(); syncAll(); draw(); ensureFonts().then(draw);
+  note(`ใช้เทมเพลต “${t.n}” แล้ว`);
+});
+
+/* ---------- 4. share straight to LINE / Facebook / TikTok (system share sheet) ---------- */
+let pend = null;
+async function shareFile(blob, name, what){
+  if (document.documentElement.classList.contains("in-line")) { note("ในแอป LINE แชร์ไฟล์ไม่ได้ กด “เปิดในเบราว์เซอร์” ที่แถบสีเขียวด้านบนก่อน"); return; }
+  const file = new File([blob], name, {type:blob.type});
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], title:S.title.trim() || name}); pend = null; resetShareBtn(); note(`แชร์${what}แล้ว`); return; }
+    catch (e) {
+      if (e && e.name === "AbortError") { pend = null; resetShareBtn(); note("ยกเลิกการแชร์แล้ว"); return; }
+      if (e && e.name === "NotAllowedError" && what === "ภาพ") { pend = blob; $("xShare").textContent = "ภาพพร้อมแล้ว แตะอีกครั้งเพื่อแชร์"; note("ภาพพร้อมแล้ว แตะปุ่มแชร์อีกครั้ง"); return; }
+    }
+  }
+  pend = null; resetShareBtn();
+  await deliver(blob, name, what === "วิดีโอ" ? "video" : "jpg");
+  note(`เครื่องนี้แชร์ไฟล์ตรงไม่ได้ จึงบันทึก${what}ให้แทน เปิด LINE, Facebook หรือ TikTok แล้วแนบไฟล์นี้ได้เลย`);
+}
+function resetShareBtn(){ $("xShare").textContent = "แชร์ภาพไป LINE, Facebook, TikTok"; }
+$("xShare").addEventListener("click", async () => {
+  if (!ready) return;
+  if (pend) { shareFile(pend, fileBase() + ".jpg", "ภาพ"); return; }
+  note("กำลังเตรียมภาพ…");
+  try { await ensureFonts(); const blob = await toBlob(big(true), "image/jpeg", 0.92); await shareFile(blob, fileBase() + ".jpg", "ภาพ"); }
+  catch (e) { note("แชร์ไม่สำเร็จ ลองอีกครั้ง"); }
+});
+
+/* ---------- 3. short vertical video: one verse at a time, scrolling up, optional music ---------- */
+const VW = 720, VH = 1280;
+let musBuf = null, musName = "", vBlob = null, vBusy = false;
+const vnote = m => { $("vNote").textContent = m; };
+function vInfo(){
+  const n = parse(S.text, true).length, len = +S.vlen || 15;
+  $("vInfo").textContent = n ? `${n} ท่อน · ท่อนละประมาณ ${(len/n).toFixed(1)} วินาที` : "ยังไม่มีเนื้อเพลง";
+}
+function syncMus(){
+  $("vMusN").textContent = musBuf ? `${musName} · ${Math.round(musBuf.duration)} วินาที` : "ยังไม่ได้ใส่เพลง";
+  $("vMusX").hidden = !musBuf; $("vOffW").hidden = !musBuf;
+  if (musBuf) { S.voff = Math.min(S.voff || 0, Math.max(0, Math.floor(musBuf.duration - 5))); $("vOff").max = Math.max(0, Math.floor(musBuf.duration - 5)); $("vOff").value = S.voff; $("vOffO").textContent = S.voff + " วินาที"; }
+}
+const newAC = () => new (window.AudioContext || window.webkitAudioContext)();
+$("vMusB").addEventListener("click", () => $("vMus").click());
+$("vMus").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = "";
+  vnote("กำลังอ่านไฟล์เพลง…");
+  try {
+    const ac = newAC(), ab = await f.arrayBuffer();
+    musBuf = await new Promise((res, rej) => { const p = ac.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+    if (ac.close) ac.close();
+    musName = f.name; S.voff = 0; syncMus(); vnote("ใส่เพลงแล้ว เลือกวินาทีที่จะให้เพลงเริ่มได้");
+  } catch (err) { musBuf = null; syncMus(); vnote("อ่านไฟล์เพลงนี้ไม่ได้ ลองไฟล์ MP3 หรือ M4A"); }
+});
+$("vMusX").addEventListener("click", () => { musBuf = null; musName = ""; syncMus(); vnote("เอาเพลงออกแล้ว"); });
+$("vOff").addEventListener("input", e => { S.voff = +e.target.value; $("vOffO").textContent = S.voff + " วินาที"; });
+function vBuild(){
+  const W = 1080, H = 1920, m = {l:64, r:64, t:150, b:300};
+  const secs = measured().s2.filter(s => s.lines.length);
+  const showT = !!S.title.trim(), showA = !!S.artist.trim();
+  let T = Math.max(40, Math.min(96, S.tsz));
+  if (showT) T = Math.min(T, (W - m.l - m.r)*100 / Math.max(1, mw(FT(100), S.title.trim())));
+  const head = (showT ? T*1.22 : 0) + (showA ? T*0.46*1.5 : 0) + (showT || showA ? T*0.6 : 0);
+  const top = m.t + head, boxW = W - m.l - m.r, boxH = H - top - m.b;
+  const heads = [];
+  if (showT) heads.push({id:"title", kind:"title", x:W/2, y:m.t, s:T});
+  if (showA) heads.push({id:"artist", kind:"artist", x:W/2, y:m.t + (showT ? T*1.22 : 0), s:T*0.46});
+  heads.forEach(box);
+  const fit = secs.map(s => Math.min(64, Math.min(boxH*R/s.h, boxW*R/s.w)*0.98));
+  const lo = Math.min(...fit);
+  const frames = secs.map((sec, i) => {
+    const fs = Math.min(fit[i], lo*1.3), it = {id:"f"+i, kind:"frame", secs:[sec], fs, x:0, y:0};
+    it.x = m.l + (boxW - sec.w*fs/R)/2; it.y = top + Math.max(0, (boxH - sec.h*fs/R)*0.4); box(it); return it;
+  });
+  return {W, H, heads, frames, top};
+}
+function pickType(){
+  const L = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+  return (window.MediaRecorder && MediaRecorder.isTypeSupported && L.find(t => MediaRecorder.isTypeSupported(t))) || "";
+}
+const ease = u => u < .5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+$("vGo").addEventListener("click", async () => {
+  if (vBusy || !ready) return;
+  const mk = () => { const c = document.createElement("canvas"); c.width = VW; c.height = VH; return c; };
+  if (!window.MediaRecorder || !mk().captureStream) { vnote("เบราว์เซอร์นี้สร้างวิดีโอไม่ได้ ลองใช้ Chrome หรือ Safari รุ่นใหม่"); return; }
+  if (!parse(S.text, true).length) { vnote("ใส่เนื้อเพลงก่อน แล้วค่อยสร้างวิดีโอ"); return; }
+  const ac = musBuf ? newAC() : null;   /* created inside the tap so phones allow sound */
+  vBusy = true; $("vGo").disabled = true; $("vProg").hidden = false; $("vProg").value = 0; $("vOut").hidden = true;
+  let lock = null, hidden = false; const onVis = () => { if (document.hidden) hidden = true; };
+  document.addEventListener("visibilitychange", onVis);
+  try {
+    try { lock = await navigator.wakeLock?.request("screen"); } catch (e) {}
+    if (ac && ac.resume) await ac.resume();
+    await ensureFonts();
+    const len = +S.vlen || 15, L = vBuild(), k = VW/1080;
+    const bgC = mk(); render(bgC.getContext("2d"), k, {W:L.W, H:L.H, items:L.heads}, true, null);
+    const layers = L.frames.map(f => { const c = mk(); render(c.getContext("2d"), k, {W:L.W, H:L.H, items:[f]}, false, null, true); return c; });
+    const n = layers.length, per = len/n, trs = Math.min(0.7, per*0.3), clipY = Math.max(0, (L.top - 24)*k), D = VH - clipY;
+    const c = mk(), x = c.getContext("2d");
+    const paint = t => {
+      x.globalAlpha = 1; x.drawImage(bgC, 0, 0);
+      const i = Math.min(n - 1, Math.floor(t/per)), loc = t - i*per;
+      const u = i < n - 1 && loc > per - trs ? ease((loc - (per - trs))/trs) : 0;
+      x.save(); x.beginPath(); x.rect(0, clipY, VW, VH - clipY); x.clip();
+      x.globalAlpha = i === 0 ? Math.min(1, t/0.4) : 1;
+      x.drawImage(layers[i], 0, -u*D);
+      if (u > 0) { x.globalAlpha = 1; x.drawImage(layers[i + 1], 0, D - u*D); }
+      x.restore();
+    };
+    paint(0);
+    const stream = c.captureStream(30);
+    let src = null, gain = null;
+    if (ac) {
+      const dst = ac.createMediaStreamDestination(); src = ac.createBufferSource(); src.buffer = musBuf; gain = ac.createGain();
+      src.connect(gain); gain.connect(dst); dst.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+    }
+    const type = pickType(), chunks = [];
+    const rec = new MediaRecorder(stream, type ? {mimeType:type, videoBitsPerSecond:5e6} : {videoBitsPerSecond:5e6});
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const stopped = new Promise(r => { rec.onstop = r; });
+    rec.start(500);
+    if (src) {
+      const off = Math.min(S.voff || 0, Math.max(0, musBuf.duration - 1)), t0 = ac.currentTime;
+      gain.gain.setValueAtTime(1, t0); gain.gain.setValueAtTime(1, t0 + Math.max(0, len - 1.2)); gain.gain.linearRampToValueAtTime(0, t0 + len);
+      src.start(0, off);
+    }
+    const t0 = performance.now(); let lastS = -1;
+    await new Promise(res => {
+      const step = () => {
+        const t = Math.min(len, (performance.now() - t0)/1000); paint(t); $("vProg").value = t/len;
+        if (Math.floor(t) !== lastS) { lastS = Math.floor(t); vnote(`กำลังสร้างวิดีโอ ${lastS} / ${len} วินาที เปิดหน้านี้ค้างไว้`); }
+        if (t >= len) res(); else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    rec.stop(); if (src) { try { src.stop(); } catch (e) {} }
+    await stopped; stream.getTracks().forEach(t => t.stop());
+    vBlob = new Blob(chunks, {type:(rec.mimeType || type || "video/webm").split(";")[0]});
+    $("vVid").src = URL.createObjectURL(vBlob); $("vOut").hidden = false;
+    const webm = !/mp4/.test(vBlob.type);
+    vnote(`สร้างวิดีโอ ${len} วินาทีแล้ว` + (hidden ? " · ระหว่างสร้างมีการสลับแอป วิดีโออาจกระตุก ลองสร้างใหม่ได้" : "") + (webm ? " · ไฟล์เป็น .webm บางแอปอาจไม่รับ ถ้าแชร์ไม่ได้ ลองใช้ Chrome รุ่นใหม่หรือ Safari" : ""));
+  } catch (e) {
+    vnote("สร้างวิดีโอไม่สำเร็จ ลองอีกครั้ง หรือลองเบราว์เซอร์อื่น");
+  } finally {
+    vBusy = false; $("vGo").disabled = false; $("vProg").hidden = true;
+    document.removeEventListener("visibilitychange", onVis);
+    if (ac && ac.close) ac.close().catch(() => {});
+    if (lock) lock.release().catch(() => {});
+  }
+});
+const vName = () => fileBase() + (/mp4/.test(vBlob.type) ? ".mp4" : ".webm");
+$("vSave").addEventListener("click", () => { if (vBlob) deliver(vBlob, vName(), "video"); });
+$("vShare").addEventListener("click", () => { if (vBlob) shareFile(vBlob, vName(), "วิดีโอ"); });
+
+/* ---------- 6. saved works, kept on this device (IndexedDB) ---------- */
+let dbP = null;
+function db(){
+  if (!dbP) dbP = new Promise((res, rej) => {
+    if (!window.indexedDB) { rej(new Error("no indexedDB")); return; }
+    const r = indexedDB.open("chordpost", 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore("works", {keyPath:"id"}); r.result.createObjectStore("misc", {keyPath:"id"}); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  return dbP;
+}
+const idbReq = (store, mode, fn) => db().then(d => new Promise((res, rej) => {
+  const tx = d.transaction(store, mode), q = fn(tx.objectStore(store));
+  tx.oncomplete = () => res(q && q.result); tx.onerror = tx.onabort = () => rej(tx.error);
+}));
+const idbPut = (id, v) => idbReq("misc", "readwrite", s => s.put({...v, id}));
+const idbGet = id => idbReq("misc", "readonly", s => s.get(id));
+const KEEP = ["title","artist","text","fmt","bg","dim","cols","align","chord","ink","safe","gap","lf","lw","tf","tw","cf","cw","tsz","lh","lock","ov","tr","tpl"];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let curWork = null;
+function snapshot(){ const o = {}; for (const k of KEEP) o[k] = S[k]; return JSON.parse(JSON.stringify(o)); }
+async function listWorks(){
+  let all;
+  try { all = await idbReq("works", "readonly", s => s.getAll()); }
+  catch (e) { $("wList").innerHTML = `<li><div><small>เบราว์เซอร์นี้เก็บงานไม่ได้ (อาจเปิดแบบไม่ระบุตัวตนอยู่)</small></div></li>`; return; }
+  all.sort((a, b) => b.at - a.at);
+  $("wList").innerHTML = all.length ? all.map(w => `<li><div><b>${esc(w.name)}</b><small>${esc(new Date(w.at).toLocaleString("th-TH", {dateStyle:"medium", timeStyle:"short"}))}</small></div>`
+    + `<button class="btn sm" type="button" data-open="${esc(w.id)}">เปิด</button><button class="btn sm" type="button" data-del="${esc(w.id)}" aria-label="ลบ ${esc(w.name)}">ลบ</button></li>`).join("")
+    : `<li><div><small>ยังไม่มีงานที่บันทึกไว้</small></div></li>`;
+}
+$("wSave").addEventListener("click", async () => {
+  const name = $("wName").value.trim() || S.title.trim() || "งานไม่มีชื่อ";
+  const id = curWork && curWork.name === name ? curWork.id : "w" + Date.now();
+  try {
+    await idbReq("works", "readwrite", s => s.put({id, name, at:Date.now(), state:snapshot(), bg:S.bg === "upload" ? userBlob : null}));
+    curWork = {id, name}; $("wName").value = name; note(`บันทึกงาน “${name}” แล้ว`); listWorks();
+  } catch (e) { note("บันทึกงานไม่สำเร็จ พื้นที่ในเครื่องอาจเต็ม"); }
+});
+$("wList").addEventListener("click", async e => {
+  const o = e.target.dataset.open, d = e.target.dataset.del;
+  if (o) {
+    const w = await idbReq("works", "readonly", s => s.get(o)).catch(() => null); if (!w) return;
+    Object.assign(S, DEF, {mtab:S.mtab, pv:S.pv, ftab:S.ftab, vlen:S.vlen}, w.state);
+    if (w.bg) { await setUserBg(w.bg); idbPut("cur", {bg:w.bg}).catch(() => {}); }
+    else if (S.bg === "upload" && !imgUser) S.bg = "neon";
+    curWork = {id:w.id, name:w.name}; $("wName").value = w.name; sel = null;
+    save(); syncAll(); draw(); ensureFonts().then(draw); showTab("lyr"); note(`เปิดงาน “${w.name}” แล้ว`);
+  }
+  if (d) {
+    if (!confirm("ลบงานนี้ใช่ไหม")) return;
+    await idbReq("works", "readwrite", s => s.delete(d)).catch(() => {});
+    if (curWork && curWork.id === d) curWork = null;
+    listWorks(); note("ลบงานแล้ว");
+  }
+});
+$("wNew").addEventListener("click", () => {
+  if (!confirm("เริ่มงานใหม่? งานตอนนี้ที่ยังไม่ได้กดบันทึกจะหายไป")) return;
+  Object.assign(S, DEF, {mtab:S.mtab, pv:S.pv}); curWork = null; $("wName").value = ""; sel = null;
+  save(); syncAll(); draw(); ensureFonts().then(draw); showTab("lyr"); note("เริ่มงานใหม่แล้ว");
+});
+
 /* ---------- start ---------- */
 (function(){ var a = document.getElementById("lineOpen"); if (!a) return; try { var u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1"); a.href = u.toString(); } catch (e) {} })();
-syncSw(); syncDim(); syncFonts();
+syncSw(); syncDim(); syncFonts(); syncKey(); buildTpl(); vInfo(); listWorks();
 
 /* ---------- phone layout: pinned preview, tabs, resizable split ---------- */
-const TABS = [["lyr","เนื้อเพลง"],["font","ตัวอักษร"],["look","พื้นหลัง"],["pos","จัดวาง"],["exp","บันทึก"]];
+const TABS = [["lyr","เนื้อเพลง"],["tpl","เทมเพลต"],["font","ฟอนต์"],["look","ขนาด/พื้นหลัง"],["pos","จัดวาง"],["exp","บันทึก/แชร์"],["vid","วิดีโอ"],["work","งานของฉัน"]];
 if (!TABS.some(t => t[0] === S.mtab)) S.mtab = "lyr";
 $("mtabs").innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${S.mtab === k}">${l}</button>`).join("");
 function showTab(k){
   S.mtab = k; save();
+  if (k === "tpl") loadTplFonts();
   for (const b of $("mtabs").children) b.setAttribute("aria-selected", b.dataset.t === k);
   for (const c of document.querySelectorAll(".edit > .card")) c.classList.toggle("on", c.dataset.tab === k);
 }
-$("mtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { showTab(b.dataset.t); if (scrollY > 0) scrollTo({top:0}); } });
+$("mtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { showTab(b.dataset.t); b.scrollIntoView({block:"nearest", inline:"nearest"}); if (scrollY > 0 && !desk.matches) scrollTo({top:0}); } });
 const desk = matchMedia("(min-width:900px)");
 function placeUi(){
-  if (desk.matches) $("slot").append($("pPos"), $("pExp"));
-  else document.querySelector(".edit").append($("pPos"), $("pExp"));
+  if (desk.matches) document.querySelector(".edit").prepend($("mtabs"));
+  else $("slot").before($("mtabs"));
   showTab(S.mtab); applyPv();
 }
 function applyPv(){
   if (desk.matches) { zw.style.removeProperty("--pv"); layoutZoom(); return; }
   const vv = window.visualViewport, vh = vv ? vv.height : innerHeight;
-  let h = S.pv || Math.round(innerHeight*0.42);
+  let h = S.pv || Math.round(innerHeight*0.38);
   if (vv && vv.height < innerHeight*0.8) h = Math.min(h, Math.max(150, vv.height*0.42));
   h = Math.max(150, Math.min(h, vh - 140));
   zw.style.setProperty("--pv", h + "px"); layoutZoom();
@@ -979,7 +1383,8 @@ const gEnd = () => { if (gp) { gp = null; save(); draw(); } };
 $("grip").addEventListener("pointerup", gEnd); $("grip").addEventListener("pointercancel", gEnd);
 placeUi();
 Promise.all([ensureFonts(), document.fonts.load("600 40px LyricL", "ก"), new Promise(r => imgRunway.complete ? r() : (imgRunway.onload = imgRunway.onerror = r))])
-  .catch(() => {}).then(() => { ready = true; draw(); });
+  .catch(() => {}).then(() => idbGet("cur").catch(() => null)).then(r => r && r.bg ? setUserBg(r.bg) : null)
+  .catch(() => {}).then(() => { ready = true; draw(); drawTplText(); });
 document.fonts.addEventListener("loadingdone", () => later());
 addEventListener("resize", () => { applyPv(); later(); });
 if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});
