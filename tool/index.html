@@ -1190,7 +1190,7 @@ function vBuild(){
   const W = 1080, H = 1920, m = {l:64, r:64, t:150, b:300};
   const secs = measured().s2.filter(s => s.lines.length);
   const showT = !!S.title.trim(), showA = !!S.artist.trim();
-  let T = Math.max(40, Math.min(96, S.tsz));
+  let T = Math.min(110, Math.max(64, S.tsz*1.5));
   if (showT) T = Math.min(T, (W - m.l - m.r)*100 / Math.max(1, mw(FT(100), S.title.trim())));
   const head = (showT ? T*1.22 : 0) + (showA ? T*0.46*1.5 : 0) + (showT || showA ? T*0.6 : 0);
   const top = m.t + head, boxW = W - m.l - m.r, boxH = H - top - m.b;
@@ -1201,7 +1201,7 @@ function vBuild(){
   const fit = secs.map(s => Math.min(64, Math.min(boxH*R/s.h, boxW*R/s.w)*0.98));
   const lo = Math.min(...fit);
   const frames = secs.map((sec, i) => {
-    const fs = Math.min(fit[i], lo*1.3), it = {id:"f"+i, kind:"frame", secs:[sec], fs, x:0, y:0};
+    const fs = Math.min(fit[i], lo*1.5), it = {id:"f"+i, kind:"frame", secs:[sec], fs, x:0, y:0};
     it.x = m.l + (boxW - sec.w*fs/R)/2; it.y = top + Math.max(0, (boxH - sec.h*fs/R)*0.4); box(it); return it;
   });
   return {W, H, heads, frames, top};
